@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Vector Playground by HERE AND NOW AI</title>
+  <meta name="description" content="Do maths with words in your browser: king − man + woman ≈ queen. Explore word vectors (word2vec) from our own model, find similar words and see a map of meaning. Free, open source, explained simply.">
+  <meta name="author" content="HERE AND NOW AI">
+  <meta name="theme-color" content="#F8F8F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://hereandnowai.github.io/word-vector-playground/">
+  <link rel="icon" href="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HERE AND NOW AI">
+  <meta property="og:url" content="https://hereandnowai.github.io/word-vector-playground/">
+  <meta property="og:title" content="Word Vector Playground by HERE AND NOW AI">
+  <meta property="og:description" content="Do maths with words: king − man + woman ≈ queen. Explore word vectors from our own word2vec model, live in your browser.">
+  <meta property="og:image" content="https://hereandnowai.github.io/word-vector-playground/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@hereandnow_ai">
+  <meta name="twitter:title" content="Word Vector Playground by HERE AND NOW AI">
+  <meta name="twitter:description" content="Do maths with words: king − man + woman ≈ queen. Explore word vectors from our own word2vec model, live in your browser.">
+  <meta name="twitter:image" content="https://hereandnowai.github.io/word-vector-playground/og.png">
+  <script>
+    // Light theme by default; apply a visitor's saved choice before the first paint.
+    (function () {
+      var dark = false;
+      try { dark = localStorage.getItem('wvp-theme') === 'dark'; } catch (e) {}
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the playground</a>
+
+<header class="top">
+  <a class="brand" href="https://hereandnowai.com" target="_blank" rel="noopener" title="HERE AND NOW AI: AI is Good">
+    <img src="hereandnowai-mark.png" alt="HERE AND NOW AI logo" width="44" height="44">
+    <span class="names">
+      <span class="logo">Word Vector Playground</span>
+      <span class="by">by <strong>HERE AND NOW AI</strong></span>
+    </span>
+  </a>
+  <nav class="actions" aria-label="Links and settings">
+    <a class="icon-btn" href="https://hereandnowai.com" target="_blank" rel="noopener" aria-label="Visit hereandnowai.com" title="Visit hereandnowai.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+    </a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+    </button>
+    <a class="icon-btn hide-sm" href="https://www.youtube.com/@hereandnow_ai" target="_blank" rel="noopener" aria-label="HERE AND NOW AI on YouTube" title="HERE AND NOW AI on YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.7 8.04a4.26 4.26 0 0 0-.79-1.97 2.84 2.84 0 0 0-1.98-.84C16.16 5.03 12 5.03 12 5.03s-4.16 0-6.93.2a2.84 2.84 0 0 0-1.98.84 4.23 4.23 0 0 0-.79 1.97 30.15 30.15 0 0 0-.2 3.2v1.5c.01 1.07.08 2.14.2 3.21.1.71.36 1.39.78 1.97.6.54 1.38.84 2.19.85 1.58.15 6.73.2 6.73.2s4.16 0 6.93-.2a2.84 2.84 0 0 0 1.98-.84c.4-.58.67-1.25.79-1.97.12-1.06.19-2.13.2-3.2v-1.52a30.67 30.67 0 0 0-.2-3.2Zm-11.69 6.55v-5.62l5.4 2.82-5.4 2.8Z"/></svg>
+    </a>
+    <a class="icon-btn" href="https://github.com/hereandnowai/word-vector-playground" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a9.85 9.85 0 0 0-6.48 2.44 10.32 10.32 0 0 0-3.4 6.17 10.48 10.48 0 0 0 1.32 6.96 10.05 10.05 0 0 0 5.4 4.41c.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.22-3.37-1.22a2.71 2.71 0 0 0-1.1-1.5c-.91-.63.06-.62.06-.62.32.05.62.17.89.35.26.18.49.43.65.71.13.25.32.48.53.66a2.08 2.08 0 0 0 2.37.2c.05-.52.27-1.01.64-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.02.37-2 1.03-2.75a3.77 3.77 0 0 1 .1-2.71s.84-.28 2.75 1.05a9.26 9.26 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.37.86.4 1.83.1 2.71a4.02 4.02 0 0 1 1.03 2.75c0 3.94-2.34 4.8-4.57 5.06.48.49.73 1.18.68 1.9l-.01 2.81c0 .27.18.6.69.5a10.05 10.05 0 0 0 5.38-4.43 10.47 10.47 0 0 0 1.32-6.94 10.32 10.32 0 0 0-3.39-6.17A9.85 9.85 0 0 0 12 2Z"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <span class="eyebrow">Word embeddings, explained simply</span>
+    <h1 id="title">Do maths with words: <mark>king − man + woman ≈ queen</mark></h1>
+    <p class="lead">A computer cannot read, but it can work with numbers. Word2vec turns every word into a list of numbers
+      (a <strong>vector</strong>) so that words used in similar places get similar numbers. Then you can add and subtract
+      meanings. Try it below: everything runs in your browser.</p>
+    <ul class="stats" id="stats" aria-label="About our model">
+      <li class="loading" id="loading"><span class="dot" aria-hidden="true"></span> Loading our word vectors…</li>
+    </ul>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="arith-h">
+      <div class="card-head">
+        <h2 id="arith-h">Word arithmetic</h2>
+        <p>Start from A, take away B, add C.</p>
+      </div>
+      <form class="sum" id="arith" autocomplete="off">
+        <div class="field a"><label for="wa">A (start)</label><input id="wa" name="a" list="sugg-a" value="king" spellcheck="false" autocapitalize="none"></div>
+        <span class="op" aria-hidden="true">−</span>
+        <div class="field b"><label for="wb">B (take away)</label><input id="wb" name="b" list="sugg-b" value="man" spellcheck="false" autocapitalize="none"></div>
+        <span class="op" aria-hidden="true">+</span>
+        <div class="field c"><label for="wc">C (add)</label><input id="wc" name="c" list="sugg-c" value="woman" spellcheck="false" autocapitalize="none"></div>
+        <button class="btn" type="submit">= ?</button>
+        <datalist id="sugg-a"></datalist><datalist id="sugg-b"></datalist><datalist id="sugg-c"></datalist>
+      </form>
+      <ul class="chips" id="presets" aria-label="Examples"></ul>
+      <div id="arith-out" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="near-h">
+      <div class="card-head">
+        <h2 id="near-h">Nearest words</h2>
+        <p>Which words have the closest numbers?</p>
+      </div>
+      <form class="near-form" id="near" autocomplete="off">
+        <div class="field"><label for="wn">Word</label><input id="wn" list="sugg-n" value="cat" spellcheck="false" autocapitalize="none"></div>
+        <button class="btn" type="submit">Find</button>
+        <datalist id="sugg-n"></datalist>
+      </form>
+      <ul class="chips" id="near-presets" aria-label="Words to try"></ul>
+      <div id="near-out" aria-live="polite"></div>
+      <p class="hint">Similarity is the cosine of the angle between two vectors: 1 means "same direction", 0 means
+        "unrelated". Tap a word to look it up.</p>
+    </section>
+
+    <section class="card wide" aria-labelledby="map-h">
+      <div class="card-head">
+        <h2 id="map-h">Map of meaning</h2>
+        <p>Each word has <span data-dims>300</span> numbers. We squash them to 2 so you can see them (PCA).</p>
+      </div>
+      <div class="map-wrap">
+        <div class="map-box">
+          <svg id="map" viewBox="0 0 800 500" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">Word map</title>
+            <desc id="map-desc">A two-dimensional picture of the chosen words. Words with similar meanings sit close together.</desc>
+          </svg>
+        </div>
+        <div class="map-side">
+          <h3>Pick a group</h3>
+          <ul class="chips" id="groups" aria-label="Word groups"></ul>
+          <form class="near-form" id="addword" autocomplete="off" style="margin-top:0.8rem">
+            <div class="field"><label for="wadd">Add a word</label><input id="wadd" list="sugg-add" placeholder="e.g. tiger" spellcheck="false" autocapitalize="none"></div>
+            <button class="btn" type="submit">Add</button>
+            <datalist id="sugg-add"></datalist>
+          </form>
+          <div id="map-msg" class="hint" aria-live="polite"></div>
+          <ul class="chips" id="map-words" aria-label="Words on the map (press × to remove)"></ul>
+          <div class="map-tools">
+            <button class="btn ghost" type="button" id="arrows" aria-pressed="true">Arrows on</button>
+            <button class="btn ghost" type="button" id="clearmap">Clear</button>
+          </div>
+          <p class="hint" style="margin-top:0.6rem">Arrows join word pairs (man → woman, king → queen). When they point the
+            same way, the model has learned the same "direction" of meaning for both pairs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card wide" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <p>In 2013, Tomas Mikolov and colleagues at Google published
+        <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">"Efficient Estimation of Word Representations in Vector Space"</a>.
+        The idea is old and simple: <em>"you shall know a word by the company it keeps"</em> (J. R. Firth, 1957). Read
+        lots of text, slide a small window along it, and play a guessing game with the words inside the window.</p>
+      <div class="how">
+        <div>
+          <h3>CBOW: guess the middle word</h3>
+          <figure>
+            <svg viewBox="0 0 420 150" aria-labelledby="cbow-t"><title id="cbow-t">CBOW: the four neighbours together guess the middle word</title>
+              <rect class="box" x="6" y="18" width="70" height="30" rx="6"/><text x="41" y="38" text-anchor="middle">the</text>
+              <rect class="box" x="6" y="58" width="70" height="30" rx="6"/><text x="41" y="78" text-anchor="middle">cat</text>
+              <rect class="box" x="6" y="98" width="70" height="30" rx="6"/><text x="41" y="118" text-anchor="middle">on</text>
+              <rect class="box" x="90" y="98" width="70" height="30" rx="6"/><text x="125" y="118" text-anchor="middle">the</text>
+              <path class="arr" d="M78 33 L230 72 M78 73 L230 74 M78 113 L230 78 M162 113 L230 80"/>
+              <circle cx="246" cy="76" r="16" fill="none" stroke="currentColor" opacity="0.4"/><text x="246" y="81" text-anchor="middle">Σ</text>
+              <path class="arr" d="M264 76 L318 76"/><path class="arr" d="M310 70 L318 76 L310 82"/>
+              <rect class="mid" x="322" y="58" width="90" height="36" rx="8"/><text class="mid-t" x="367" y="81" text-anchor="middle">sat ?</text>
+              <text class="cap" x="6" y="12">neighbours (window)</text><text class="cap" x="322" y="50">the middle word</text>
+            </svg>
+            <figcaption>"the cat __ on the": the neighbours' vectors are averaged to guess "sat".</figcaption>
+          </figure>
+          <p>Continuous Bag-of-Words takes the words around a gap and guesses the missing word. It is fast and good with
+            common words.</p>
+        </div>
+        <div>
+          <h3>Skip-gram: guess the neighbours</h3>
+          <figure>
+            <svg viewBox="0 0 420 150" aria-labelledby="sg-t"><title id="sg-t">Skip-gram: the middle word guesses each neighbour</title>
+              <rect class="mid" x="8" y="58" width="90" height="36" rx="8"/><text class="mid-t" x="53" y="81" text-anchor="middle">sat</text>
+              <path class="arr" d="M100 72 L300 33 M100 74 L300 73 M100 78 L300 113 M100 80 L210 128"/>
+              <rect class="box" x="304" y="18" width="70" height="30" rx="6"/><text x="339" y="38" text-anchor="middle">the ?</text>
+              <rect class="box" x="304" y="58" width="70" height="30" rx="6"/><text x="339" y="78" text-anchor="middle">cat ?</text>
+              <rect class="box" x="304" y="98" width="70" height="30" rx="6"/><text x="339" y="118" text-anchor="middle">on ?</text>
+              <rect class="box" x="214" y="112" width="70" height="30" rx="6"/><text x="249" y="132" text-anchor="middle">the ?</text>
+              <text class="cap" x="8" y="50">the middle word</text><text class="cap" x="304" y="12">each neighbour</text>
+            </svg>
+            <figcaption>"sat" tries to guess each word near it: "the", "cat", "on", "the".</figcaption>
+          </figure>
+          <p>Skip-gram does the opposite: from one word, guess each neighbour. It is slower, and often better with rare
+            words and with meaning (capitals, countries).</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><strong>Start random.</strong> Every word gets a list of random numbers.</li>
+        <li><strong>Guess.</strong> For each window of text, the model guesses (the middle word, or the neighbours).</li>
+        <li><strong>Nudge.</strong> Right answers get a little closer, a few random wrong words get pushed away
+          ("negative sampling"). Repeat millions of times.</li>
+        <li><strong>Keep the numbers.</strong> We never needed the guesses. The prize is the word vectors: words that appear
+          in similar places end up with similar numbers.</li>
+      </ol>
+      <div class="callout"><strong>Why does king − man + woman land near queen?</strong> The step from "man" to "woman" and
+        the step from "king" to "queen" end up pointing in nearly the same direction. Take "king", remove the "man"
+        direction, add the "woman" direction, and the closest word is (often) "queen". The three input words themselves
+        are left out of the answer, as in the paper's test.</div>
+    </section>
+
+    <section class="card" aria-labelledby="model-h">
+      <h2 id="model-h">Our model, honestly measured</h2>
+      <p>We trained our own word2vec models on freely licensed text with the free, open-source gensim library, on a laptop
+        CPU. Then we ran the paper's analogy test (<span id="q-total">19,544</span> questions: 8,869 about meaning such as
+        capitals, currencies and family words, 10,675 about grammar such as plurals and verb tenses).</p>
+      <div class="table-scroll"><table class="scores" id="scores"><caption class="sr-only">Analogy test accuracy</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Meaning</th><th scope="col">Grammar</th><th scope="col">All</th></tr></thead>
+        <tbody><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+      <dl class="facts" id="facts"></dl>
+      <p class="hint">An answer only counts if the expected word is the model's top pick (exact match), among the 30,000
+        most common words. The paper trained on far more text, so its scores are higher.</p>
+    </section>
+
+    <section class="card" aria-labelledby="limits-h">
+      <h2 id="limits-h">What word vectors get wrong</h2>
+      <ul class="steps">
+        <li><strong>One vector per word.</strong> "Bank" (of a river) and "bank" (for money) share one list of numbers, a
+          blend of both. Try <button class="chip inline-try" type="button" data-near="bank">bank</button>.</li>
+        <li><strong>They learn our bias.</strong> The vectors copy patterns in the text, including unfair ones about gender,
+          jobs or nationality. They show how words were used, not how the world should be.</li>
+        <li><strong>Many misses.</strong> Even good models get many analogies wrong; some examples above are honest misses.</li>
+        <li><strong>Small text, small model.</strong> Ours learned from about <span data-corpus-words>124 million</span> words.
+          Big modern models learn from trillions, and give each word a vector that changes with its sentence (that is what
+          attention does in transformers).</li>
+      </ul>
+      <p>Want the next step? See how a transformer uses word vectors in our
+        <a href="https://hereandnowai.github.io/transformer-playground/" target="_blank" rel="noopener">Transformer Playground</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="inner">
+    <div>
+      <div><strong>HERE AND NOW AI</strong> · <span class="slogan">AI is Good</span></div>
+      <div>Free and open source (MIT). No account, no tracking.</div>
+      <div id="credit">Word vectors trained by HERE AND NOW AI on Wikipedia text (CC BY-SA). See the credits on GitHub.</div>
+    </div>
+    <nav aria-label="HERE AND NOW AI">
+      <a href="https://hereandnowai.com" target="_blank" rel="noopener">hereandnowai.com</a>
+      <a href="https://www.youtube.com/@hereandnow_ai" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://github.com/hereandnowai" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:info@hereandnowai.com">info@hereandnowai.com</a>
+      <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">The 2013 paper</a>
+    </nav>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
