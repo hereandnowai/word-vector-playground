@@ -288,14 +288,14 @@
     });
   }
   function useModel(key, first) {
-    var btns = document.querySelectorAll('#model-switch button');
+    var btns = document.querySelectorAll('.model-switch button');
     btns.forEach(function (b) { b.disabled = true; });
     var note = $('#model-note');
     if (!cache[key] && !first) note.textContent = 'Loading the ' + labelOf(key) + ' vectors…';
     return loadModel(key).then(function (m) {
       state.V = m.V; state.D = m.D; state.model = key;
       btns.forEach(function (b) { b.disabled = false; b.setAttribute('aria-checked', String(b.dataset.model === key)); });
-      note.textContent = key === 'skipgram' ? 'Skip-gram: each word guesses its neighbours.' : 'CBOW: the neighbours guess the middle word.';
+      note.textContent = key === 'skipgram' ? 'Skip-gram: each word guesses its neighbors.' : 'CBOW: the neighbors guess the middle word.';
       renderStats(); renderPresets();
       if (!first) { runArith(false); runNear($('#wn').value, false); drawMap(); }
       // Let the 3D view (projector.js) follow the model switch.
@@ -313,6 +313,8 @@
       words.forEach(function (w, i) { state.index.set(w, i); });
       Object.assign(state, { words: words, N: words.length, meta: meta });
       var def = meta.models.filter(function (m) { return m.default; })[0] || meta.models[0];
+      state.model = def.key;
+      document.dispatchEvent(new CustomEvent('wvp:words'));   // the 3D cloud can appear before the vectors are here
       return useModel(def.key, true).then(init);
     })
     .catch(function (e) {
@@ -340,19 +342,22 @@
 
   function init() {
     var m = state.meta, mo = m.model;
-    $('#model-switch').innerHTML = m.models.map(function (x) {
+    // The switch appears twice: in the 3D view's panel and under the word arithmetic title. Both stay in step.
+    document.querySelectorAll('.model-switch').forEach(function (sw) {
+    sw.innerHTML = m.models.map(function (x) {
       return '<button type="button" role="radio" data-model="' + x.key + '" aria-checked="' + (x.key === state.model) + '">' + esc(x.label) + '</button>';
     }).join('');
-    $('#model-switch').addEventListener('click', function (e) {
+    sw.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-model]');
       if (b && b.dataset.model !== state.model) useModel(b.dataset.model);
     });
-    $('#model-switch').addEventListener('keydown', function (e) {
+    sw.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       var keys = m.models.map(function (x) { return x.key; }), i = keys.indexOf(state.model);
       var next = keys[(i + (e.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length];
-      useModel(next).then(function () { $('#model-switch [data-model="' + next + '"]').focus(); });
+      useModel(next).then(function () { sw.querySelector('[data-model="' + next + '"]').focus(); });
       e.preventDefault();
+    });
     });
     renderStats();
     document.querySelectorAll('[data-dims]').forEach(function (el) { el.textContent = state.D; });

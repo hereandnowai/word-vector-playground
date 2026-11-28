@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Word Vector Playground by HERE AND NOW AI</title>
-  <meta name="description" content="Do maths with words in your browser: king − man + woman ≈ queen. Explore word vectors (word2vec) from our own model, find similar words and see a map of meaning. Free, open source, explained simply.">
+  <meta name="description" content="Do math with words in your browser: king − man + woman ≈ queen. Fly through 10,000 words in 3D, play word games, and explore word vectors (word2vec) from our own model. Free, open source, explained simply.">
   <meta name="author" content="HERE AND NOW AI">
-  <meta name="theme-color" content="#F8F8F6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0A0A0A">
   <link rel="canonical" href="https://hereandnowai.github.io/word-vector-playground/">
-  <link rel="icon" href="favicon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" sizes="64x64" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HERE AND NOW AI">
   <meta property="og:url" content="https://hereandnowai.github.io/word-vector-playground/">
   <meta property="og:title" content="Word Vector Playground by HERE AND NOW AI">
-  <meta property="og:description" content="Do maths with words: king − man + woman ≈ queen. Explore word vectors from our own word2vec model, live in your browser.">
+  <meta property="og:description" content="Do math with words: king − man + woman ≈ queen. Explore word vectors from our own word2vec model, live in your browser.">
   <meta property="og:image" content="https://hereandnowai.github.io/word-vector-playground/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@hereandnow_ai">
   <meta name="twitter:title" content="Word Vector Playground by HERE AND NOW AI">
-  <meta name="twitter:description" content="Do maths with words: king − man + woman ≈ queen. Explore word vectors from our own word2vec model, live in your browser.">
+  <meta name="twitter:description" content="Do math with words: king − man + woman ≈ queen. Explore word vectors from our own word2vec model, live in your browser.">
   <meta name="twitter:image" content="https://hereandnowai.github.io/word-vector-playground/og.png">
   <script>
     // Light theme by default; apply a visitor's saved choice before the first paint.
@@ -30,18 +30,23 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="projector.js">
+  <link rel="modulepreload" href="vendor/three-0.170.0/three.module.min.js">
+  <link rel="modulepreload" href="vendor/three-0.170.0/OrbitControls.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the playground</a>
 
-<header class="top">
+<header class="top dark-zone">
   <a class="brand" href="https://hereandnowai.com" target="_blank" rel="noopener" title="HERE AND NOW AI: AI is Good">
-    <img src="hereandnowai-mark.png" alt="HERE AND NOW AI logo" width="44" height="44">
     <span class="names">
-      <span class="logo">Word Vector Playground</span>
-      <span class="by">by <strong>HERE AND NOW AI</strong></span>
+      <span class="wordmark">HERE AND NOW AI</span>
+      <span class="by">Word Vector Playground</span>
     </span>
   </a>
+  <nav class="jump" aria-label="On this page">
+    <a href="#space">3D space</a><a href="#word-math">Word math</a><a href="#nearest">Nearest words</a><a href="#map-of-meaning">Map</a><a href="#how-it-works">How it works</a><a href="#our-model">Our model</a>
+  </nav>
   <nav class="actions" aria-label="Links and settings">
     <a class="icon-btn" href="https://hereandnowai.com" target="_blank" rel="noopener" aria-label="Visit hereandnowai.com" title="Visit hereandnowai.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
@@ -60,9 +65,128 @@
 </header>
 
 <main id="main">
+  <section class="space dark-zone" id="space" aria-labelledby="proj-h">
+    <div class="space-in">
+      <div class="space-head">
+        <div>
+          <h1 id="proj-h">Explore the space of words in <span id="proj-dim-word">3D</span></h1>
+          <p>Ten thousand words, one dot each. Words used in similar ways live close together. <span class="hide-sm">Turn it, zoom in,
+            click a word, then play.</span></p>
+        </div>
+        <div class="hud" id="hud" aria-label="Your progress">
+          <div class="hud-level">
+            <span class="hud-badge" id="hud-lv">1</span>
+            <span class="hud-lvtext"><strong id="hud-name">Newcomer</strong><span class="hud-bar"><i id="hud-fill"></i></span></span>
+          </div>
+          <div class="hud-stat pts" title="Points"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-star"/></svg><strong id="hud-pts">0</strong><span class="sr-only"> points</span></div>
+          <div class="hud-stat" title="Right answers in a row" id="hud-streak-box"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-flame"/></svg><strong id="hud-streak">0</strong><span class="sr-only"> right in a row</span></div>
+          <button type="button" class="hud-stat" id="hud-badges-btn" title="Badges"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-medal"/></svg><strong id="hud-badges">0</strong><span class="sr-only"> badges</span></button>
+        </div>
+      </div>
+      <div class="space-wrap">
+        <div class="proj-stage" id="proj-stage">
+          <canvas class="proj-labels-layer" id="proj-labels-layer" aria-hidden="true"></canvas>
+          <form class="stage-search" id="proj-search-form" autocomplete="off" role="search" data-over>
+            <svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-search"/></svg><label class="sr-only" for="proj-search">Search the cloud</label>
+            <input id="proj-search" placeholder="Search a word" spellcheck="false" autocapitalize="none" role="combobox" aria-expanded="false" aria-controls="proj-matches" aria-autocomplete="list">
+            <kbd aria-hidden="true">/</kbd>
+            <div class="stage-results" id="proj-matches" aria-live="polite" hidden></div>
+          </form>
+          <div class="seg stage-dim" id="proj-dim" role="radiogroup" aria-label="Number of dimensions" data-over>
+            <button type="button" role="radio" data-dim="3" aria-checked="true">3D</button>
+            <button type="button" role="radio" data-dim="2" aria-checked="false">2D</button>
+          </div>
+          <div class="stage-tools" role="toolbar" aria-label="View controls" data-over>
+            <button type="button" id="proj-in" aria-label="Zoom in" title="Zoom in"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-plus"/></svg></button>
+            <button type="button" id="proj-out" aria-label="Zoom out" title="Zoom out"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-minus"/></svg></button>
+            <button type="button" id="proj-reset" aria-label="Show the whole cloud" title="Show the whole cloud"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-focus-centered"/></svg></button>
+            <button type="button" id="proj-rotate" aria-label="Turn by itself" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-rotate-360"/></svg></button>
+            <button type="button" id="proj-labels" aria-label="Labels" aria-pressed="true" title="Hide the labels"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-tag"/></svg></button>
+            <button type="button" id="proj-full" aria-label="Full screen" aria-pressed="false" title="Full screen"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-maximize"/></svg></button>
+          </div>
+          <div class="seg stage-method" id="proj-method" role="radiogroup" aria-label="Projection: how the numbers are squashed so you can see them" data-over>
+            <button type="button" role="radio" data-method="tsne" aria-checked="true">t-SNE</button>
+            <button type="button" role="radio" data-method="umap" aria-checked="false">UMAP</button>
+            <button type="button" role="radio" data-method="pca" aria-checked="false">PCA</button>
+            <button type="button" role="radio" data-method="custom" aria-checked="false">Your axes</button>
+          </div>
+          <div class="proj-mini" id="proj-mini" data-over hidden></div>
+          <div class="tour" id="tour" role="dialog" aria-labelledby="tour-t" data-over hidden></div>
+          <div class="proj-wheel" id="proj-wheel" aria-hidden="true">Click the cloud first, then scroll to zoom</div>
+          <div class="proj-tip" id="proj-tip" hidden></div>
+          <div class="burst" id="burst" aria-hidden="true"></div>
+          <div class="proj-loading" id="proj-loading"><span class="dot" aria-hidden="true"></span> <span id="proj-loading-text">Loading 10,000 words in 3D…</span></div>
+        </div>
+        <aside class="space-panel" id="space-panel" aria-label="Play and explore">
+          <div class="tabs" id="space-tabs" role="tablist" aria-label="Panel">
+            <button type="button" role="tab" id="tab-play" data-tab="play" aria-controls="pane-play" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-trophy"/></svg>Play</button>
+            <button type="button" role="tab" id="tab-word" data-tab="word" aria-controls="pane-word" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-target-arrow"/></svg>Word</button>
+            <button type="button" role="tab" id="tab-view" data-tab="view" aria-controls="pane-view" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-adjustments-horizontal"/></svg>View</button>
+          </div>
+          <div class="pane" id="pane-play" role="tabpanel" aria-labelledby="tab-play"><p class="hint">Loading the games…</p></div>
+          <div class="pane" id="pane-word" role="tabpanel" aria-labelledby="tab-word" hidden>
+            <div class="trail" id="proj-trail"></div>
+            <div id="proj-sel"><p class="hint">Click a dot, or search for a word, to see its closest words here.</p></div>
+            <div id="proj-actions" hidden>
+              <div class="map-tools">
+                <button class="btn ghost small" type="button" id="proj-isolate" disabled>Isolate these words</button>
+                <button class="btn ghost small" type="button" id="proj-showall" disabled>Show all</button>
+                <button class="btn ghost small" type="button" id="proj-clear" disabled>Clear</button>
+              </div>
+            </div>
+            <div class="proj-row">
+              <label class="proj-inline" for="proj-k">Closest words shown</label>
+              <select id="proj-k"><option>5</option><option selected>10</option><option>20</option><option>50</option></select>
+              <button class="btn small" type="button" id="proj-surprise"><svg class="ic" aria-hidden="true"><use href="vendor/tabler-icons-3.19.0/icons.svg#i-sparkles"/></svg>Surprise me</button>
+            </div>
+          </div>
+          <div class="pane" id="pane-view" role="tabpanel" aria-labelledby="tab-view" hidden>
+            <h3>How we squash <span data-dims>300</span> numbers</h3>
+            <p class="hint">Every word is a list of <span data-dims>300</span> numbers. A screen can show only 2 or 3, so we
+              project them. Pick a method at the bottom of the cloud and compare.</p>
+            <p class="method-help" id="proj-method-help"></p>
+            <div id="proj-pca-opts" class="proj-opts" hidden>
+              <div class="proj-axes">
+                <label>x<select id="proj-pc-x"></select></label>
+                <label>y<select id="proj-pc-y"></select></label>
+                <label id="proj-pc-z-wrap">z<select id="proj-pc-z"></select></label>
+              </div>
+            </div>
+            <form id="proj-custom-opts" class="proj-opts" autocomplete="off" hidden>
+              <div class="proj-pair"><span class="axis-name">x</span><input id="cx-a" value="man" aria-label="x axis: from" spellcheck="false" autocapitalize="none"><span aria-hidden="true">→</span><input id="cx-b" value="woman" aria-label="x axis: to" spellcheck="false" autocapitalize="none"></div>
+              <div class="proj-pair"><span class="axis-name">y</span><input id="cy-a" value="small" aria-label="y axis: from" spellcheck="false" autocapitalize="none"><span aria-hidden="true">→</span><input id="cy-b" value="big" aria-label="y axis: to" spellcheck="false" autocapitalize="none"></div>
+              <div class="proj-pair" id="cz-row"><span class="axis-name">z</span><input id="cz-a" value="bad" aria-label="z axis: from" spellcheck="false" autocapitalize="none"><span aria-hidden="true">→</span><input id="cz-b" value="good" aria-label="z axis: to" spellcheck="false" autocapitalize="none"></div>
+              <button class="btn small" type="submit">Use these axes</button>
+              <p class="hint">Each axis runs from one word to another. Several words on one side (e.g. "man, boy, he")
+                are averaged.</p>
+            </form>
+            <label class="proj-check" id="proj-sphere-wrap"><input type="checkbox" id="proj-sphere"> <span>Spherize: center the cloud and give every word the same length first</span></label>
+            <p class="proj-status" id="proj-status" aria-live="polite"></p>
+            <h3>Model</h3>
+            <div class="seg model-switch" role="radiogroup" aria-label="Model"></div>
+            <h3>Colors</h3>
+            <div class="proj-row">
+              <label class="proj-inline" for="proj-color">Color by</label>
+              <select id="proj-color">
+                <option value="cluster" selected>Group (k-means clusters)</option>
+                <option value="rank">How common the word is</option>
+                <option value="none">One color</option>
+              </select>
+            </div>
+            <ul class="legend proj-legend" id="proj-legend"></ul>
+          </div>
+        </aside>
+      </div>
+      <p class="space-foot">Drag to turn · scroll or pinch to zoom · right-drag or two fingers to move<span class="hide-sm"> · press <kbd>/</kbd> to search</span>.
+        Projection ideas inspired by the <a href="https://projector.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Embedding Projector</a>.</p>
+      <div class="sr-only" id="quest-live" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="page">
   <section class="hero" aria-labelledby="title">
     <span class="eyebrow">Word embeddings, explained simply</span>
-    <h1 id="title">Do maths with words: <mark>king − man + woman ≈ queen</mark></h1>
+    <h2 class="hero-title" id="title">Do math with words: <mark>king − man + woman ≈ queen</mark></h2>
     <p class="lead">A computer cannot read, but it can work with numbers. Word2vec turns every word into a list of numbers
       (a <strong>vector</strong>) so that words used in similar places get similar numbers. Then you can add and subtract
       meanings. Try it below: everything runs in your browser.</p>
@@ -71,13 +195,13 @@
     </ul>
     <div class="model-row">
       <span class="model-label" id="model-label">Model</span>
-      <div class="seg" id="model-switch" role="radiogroup" aria-labelledby="model-label"></div>
+      <div class="seg model-switch" role="radiogroup" aria-labelledby="model-label"></div>
       <span class="hint" id="model-note" aria-live="polite"></span>
     </div>
   </section>
 
   <div class="grid">
-    <section class="card" aria-labelledby="arith-h">
+    <section class="card" id="word-math" aria-labelledby="arith-h">
       <div class="card-head">
         <h2 id="arith-h">Word arithmetic</h2>
         <p>Start from A, take away B, add C.</p>
@@ -95,7 +219,7 @@
       <div id="arith-out" aria-live="polite"></div>
     </section>
 
-    <section class="card" aria-labelledby="near-h">
+    <section class="card" id="nearest" aria-labelledby="near-h">
       <div class="card-head">
         <h2 id="near-h">Nearest words</h2>
         <p>Which words have the closest numbers?</p>
@@ -111,7 +235,7 @@
         "unrelated". Tap a word to look it up.</p>
     </section>
 
-    <section class="card wide" aria-labelledby="map-h">
+    <section class="card wide" id="map-of-meaning" aria-labelledby="map-h">
       <div class="card-head">
         <h2 id="map-h">Map of meaning</h2>
         <p>Each word has <span data-dims>300</span> numbers. We squash them to 2 so you can see them (PCA).</p>
@@ -144,98 +268,7 @@
       </div>
     </section>
 
-    <section class="card wide" id="space" aria-labelledby="proj-h">
-      <div class="card-head">
-        <h2 id="proj-h">Explore the space in 3D</h2>
-        <p>Ten thousand words at once. Turn it, zoom in, click a word.</p>
-      </div>
-      <p class="proj-help"><strong>What am I looking at?</strong> Each dot is one of our most common words. Its
-        <span data-dims>300</span> numbers are squashed to 3 so you can see them, and words used in similar ways land
-        near each other. Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move, and click (or tap) a
-        dot to see its closest words.</p>
-      <div class="proj-wrap">
-        <div class="proj-main">
-          <div class="proj-bar">
-            <div class="seg" id="proj-dim" role="radiogroup" aria-label="Number of dimensions">
-              <button type="button" role="radio" data-dim="3" aria-checked="true">3D</button>
-              <button type="button" role="radio" data-dim="2" aria-checked="false">2D</button>
-            </div>
-            <button class="btn ghost small" type="button" id="proj-rotate" aria-pressed="false">Auto-rotate</button>
-            <button class="btn ghost small" type="button" id="proj-reset">Reset view</button>
-            <button class="btn ghost small" type="button" id="proj-labels" aria-pressed="true">Labels on</button>
-          </div>
-          <div class="proj-stage" id="proj-stage">
-            <canvas class="proj-labels-layer" id="proj-labels-layer" aria-hidden="true"></canvas>
-            <div class="proj-tip" id="proj-tip" hidden></div>
-            <div class="proj-loading" id="proj-loading"><span class="dot" aria-hidden="true"></span> <span id="proj-loading-text">The 3D view loads when you scroll here…</span></div>
-          </div>
-          <p class="proj-status" id="proj-status" aria-live="polite"></p>
-          <details class="proj-panel" id="proj-color-panel" open>
-            <summary>Color</summary>
-            <div class="proj-row">
-              <label class="proj-inline" for="proj-color">Color by</label>
-              <select id="proj-color">
-                <option value="cluster" selected>Group (k-means clusters)</option>
-                <option value="rank">How common the word is</option>
-                <option value="none">One color</option>
-              </select>
-            </div>
-            <ul class="legend proj-legend" id="proj-legend"></ul>
-          </details>
-        </div>
-        <div class="proj-side">
-          <form class="near-form" id="proj-search-form" autocomplete="off" role="search">
-            <div class="field"><label for="proj-search">Search the cloud</label><input id="proj-search" placeholder="e.g. music" spellcheck="false" autocapitalize="none"></div>
-            <button class="btn" type="submit">Go</button>
-          </form>
-          <div id="proj-matches" class="hint" aria-live="polite"></div>
-
-          <details class="proj-panel" id="proj-sel-panel" open>
-            <summary>Selected word</summary>
-            <div id="proj-sel"><p class="hint">Click a dot, or search for a word, to see its closest words here.</p></div>
-            <div class="proj-row">
-              <label class="proj-inline" for="proj-k">Neighbors</label>
-              <select id="proj-k"><option>5</option><option selected>10</option><option>20</option><option>50</option></select>
-            </div>
-            <div class="map-tools">
-              <button class="btn ghost small" type="button" id="proj-isolate" disabled>Isolate these words</button>
-              <button class="btn ghost small" type="button" id="proj-showall" disabled>Show all words</button>
-              <button class="btn ghost small" type="button" id="proj-clear" disabled>Clear</button>
-            </div>
-          </details>
-
-          <details class="proj-panel" id="proj-method-panel" open>
-            <summary>Projection: how we squash <span data-dims>300</span> numbers</summary>
-            <div class="seg wrap" id="proj-method" role="radiogroup" aria-label="Projection method">
-              <button type="button" role="radio" data-method="pca" aria-checked="false">PCA</button>
-              <button type="button" role="radio" data-method="tsne" aria-checked="false">t-SNE</button>
-              <button type="button" role="radio" data-method="umap" aria-checked="false">UMAP</button>
-              <button type="button" role="radio" data-method="custom" aria-checked="false">Your axes</button>
-            </div>
-            <p class="hint" id="proj-method-help"></p>
-            <div id="proj-pca-opts" class="proj-opts" hidden>
-              <div class="proj-axes">
-                <label>x<select id="proj-pc-x"></select></label>
-                <label>y<select id="proj-pc-y"></select></label>
-                <label id="proj-pc-z-wrap">z<select id="proj-pc-z"></select></label>
-              </div>
-            </div>
-            <form id="proj-custom-opts" class="proj-opts" autocomplete="off" hidden>
-              <div class="proj-pair"><span class="axis-name">x</span><input id="cx-a" value="man" aria-label="x axis: from" spellcheck="false" autocapitalize="none"><span aria-hidden="true">→</span><input id="cx-b" value="woman" aria-label="x axis: to" spellcheck="false" autocapitalize="none"></div>
-              <div class="proj-pair"><span class="axis-name">y</span><input id="cy-a" value="small" aria-label="y axis: from" spellcheck="false" autocapitalize="none"><span aria-hidden="true">→</span><input id="cy-b" value="big" aria-label="y axis: to" spellcheck="false" autocapitalize="none"></div>
-              <div class="proj-pair" id="cz-row"><span class="axis-name">z</span><input id="cz-a" value="bad" aria-label="z axis: from" spellcheck="false" autocapitalize="none"><span aria-hidden="true">→</span><input id="cz-b" value="good" aria-label="z axis: to" spellcheck="false" autocapitalize="none"></div>
-              <button class="btn small" type="submit">Use these axes</button>
-              <p class="hint">Each axis runs from one word to another. Several words on one side (e.g. "man, boy, he")
-                are averaged.</p>
-            </form>
-            <label class="proj-check" id="proj-sphere-wrap"><input type="checkbox" id="proj-sphere"> Spherize: center the cloud and give every word the same length first</label>
-          </details>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="card wide" aria-labelledby="how-h">
+    <section class="card wide" id="how-it-works" aria-labelledby="how-h">
       <h2 id="how-h">How it works</h2>
       <p>In 2013, Tomas Mikolov and colleagues at Google published
         <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">"Efficient Estimation of Word Representations in Vector Space"</a>.
@@ -245,7 +278,7 @@
         <div>
           <h3>CBOW: guess the middle word</h3>
           <figure>
-            <svg viewBox="0 0 420 150" aria-labelledby="cbow-t"><title id="cbow-t">CBOW: the four neighbours together guess the middle word</title>
+            <svg viewBox="0 0 420 150" aria-labelledby="cbow-t"><title id="cbow-t">CBOW: the four neighbors together guess the middle word</title>
               <rect class="box" x="6" y="18" width="70" height="30" rx="6"/><text x="41" y="38" text-anchor="middle">the</text>
               <rect class="box" x="6" y="58" width="70" height="30" rx="6"/><text x="41" y="78" text-anchor="middle">cat</text>
               <rect class="box" x="6" y="98" width="70" height="30" rx="6"/><text x="41" y="118" text-anchor="middle">on</text>
@@ -254,34 +287,34 @@
               <circle cx="246" cy="76" r="16" fill="none" stroke="currentColor" opacity="0.4"/><text x="246" y="81" text-anchor="middle">Σ</text>
               <path class="arr" d="M264 76 L318 76"/><path class="arr" d="M310 70 L318 76 L310 82"/>
               <rect class="mid" x="322" y="58" width="90" height="36" rx="8"/><text class="mid-t" x="367" y="81" text-anchor="middle">sat ?</text>
-              <text class="cap" x="6" y="12">neighbours (window)</text><text class="cap" x="322" y="50">the middle word</text>
+              <text class="cap" x="6" y="12">neighbors (window)</text><text class="cap" x="322" y="50">the middle word</text>
             </svg>
-            <figcaption>"the cat __ on the": the neighbours' vectors are averaged to guess "sat".</figcaption>
+            <figcaption>"the cat __ on the": the neighbors' vectors are averaged to guess "sat".</figcaption>
           </figure>
           <p>Continuous Bag-of-Words takes the words around a gap and guesses the missing word. It is fast and good with
             common words.</p>
         </div>
         <div>
-          <h3>Skip-gram: guess the neighbours</h3>
+          <h3>Skip-gram: guess the neighbors</h3>
           <figure>
-            <svg viewBox="0 0 420 150" aria-labelledby="sg-t"><title id="sg-t">Skip-gram: the middle word guesses each neighbour</title>
+            <svg viewBox="0 0 420 150" aria-labelledby="sg-t"><title id="sg-t">Skip-gram: the middle word guesses each neighbor</title>
               <rect class="mid" x="8" y="58" width="90" height="36" rx="8"/><text class="mid-t" x="53" y="81" text-anchor="middle">sat</text>
               <path class="arr" d="M100 72 L300 33 M100 74 L300 73 M100 78 L300 113 M100 80 L210 128"/>
               <rect class="box" x="304" y="18" width="70" height="30" rx="6"/><text x="339" y="38" text-anchor="middle">the ?</text>
               <rect class="box" x="304" y="58" width="70" height="30" rx="6"/><text x="339" y="78" text-anchor="middle">cat ?</text>
               <rect class="box" x="304" y="98" width="70" height="30" rx="6"/><text x="339" y="118" text-anchor="middle">on ?</text>
               <rect class="box" x="214" y="112" width="70" height="30" rx="6"/><text x="249" y="132" text-anchor="middle">the ?</text>
-              <text class="cap" x="8" y="50">the middle word</text><text class="cap" x="304" y="12">each neighbour</text>
+              <text class="cap" x="8" y="50">the middle word</text><text class="cap" x="304" y="12">each neighbor</text>
             </svg>
             <figcaption>"sat" tries to guess each word near it: "the", "cat", "on", "the".</figcaption>
           </figure>
-          <p>Skip-gram does the opposite: from one word, guess each neighbour. It is slower, and often better with rare
+          <p>Skip-gram does the opposite: from one word, guess each neighbor. It is slower, and often better with rare
             words and with meaning (capitals, countries).</p>
         </div>
       </div>
       <ol class="steps">
         <li><strong>Start random.</strong> Every word gets a list of random numbers.</li>
-        <li><strong>Guess.</strong> For each window of text, the model guesses (the middle word, or the neighbours).</li>
+        <li><strong>Guess.</strong> For each window of text, the model guesses (the middle word, or the neighbors).</li>
         <li><strong>Nudge.</strong> Right answers get a little closer, a few random wrong words get pushed away
           ("negative sampling"). Repeat millions of times.</li>
         <li><strong>Keep the numbers.</strong> We never needed the guesses. The prize is the word vectors: words that appear
@@ -293,7 +326,7 @@
         input words themselves are left out of the answer, as in the paper's test.</div>
     </section>
 
-    <section class="card" aria-labelledby="model-h">
+    <section class="card" id="our-model" aria-labelledby="model-h">
       <h2 id="model-h">Our model, honestly measured</h2>
       <p>We trained our own word2vec models on freely licensed text with the free, open-source gensim library, on a laptop
         CPU. Then we ran the paper's analogy test (<span id="q-total">19,544</span> questions: 8,869 about meaning such as
@@ -322,6 +355,7 @@
         <a href="https://hereandnowai.github.io/transformer-playground/" target="_blank" rel="noopener">Transformer Playground</a>.</p>
     </section>
   </div>
+  </div>
 </main>
 
 <footer>
@@ -341,6 +375,6 @@
   </div>
 </footer>
 <script src="app.js" defer></script>
-<script type="module" src="projector.js"></script>
+<script type="module" src="quest.js"></script>
 </body>
 </html>
