@@ -298,6 +298,8 @@
       note.textContent = key === 'skipgram' ? 'Skip-gram: each word guesses its neighbours.' : 'CBOW: the neighbours guess the middle word.';
       renderStats(); renderPresets();
       if (!first) { runArith(false); runNear($('#wn').value, false); drawMap(); }
+      // Let the 3D view (projector.js) follow the model switch.
+      document.dispatchEvent(new CustomEvent('wvp:model', { detail: { key: key } }));
     }).catch(function (e) {
       btns.forEach(function (b) { b.disabled = false; });
       note.innerHTML = '<span class="error">Could not load that model (' + esc(e.message) + ').</span>';
@@ -404,5 +406,13 @@
     runArith(false);
     runNear(sp.get('w') || $('#wn').value, false);
     loadGroup(Object.keys(m.groups)[0]);
+    document.dispatchEvent(new CustomEvent('wvp:ready'));
   }
+
+  // A small read-only door for the 3D view (projector.js): the loaded vectors and the nearest-words card.
+  window.WVP = {
+    state: state,
+    norm: norm,
+    showNear: function (w) { runNear(w); $('#near-h').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  };
 })();
