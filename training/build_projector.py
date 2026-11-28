@@ -3,8 +3,9 @@
 Reads only what the website already ships (site/data/vocab.json and site/data/<model>/vectors.bin + scales.bin),
 so it works without the trained gensim models. For each model it writes:
 
-  site/data/<model>/projector.bin   int16 coordinates (and one byte per word for its cluster)
-  site/data/<model>/projector.json  layout table, PCA variance explained, cluster names, settings
+  site/data/<model>/projector/<layout>.bin  int16 coordinates, one small file per layout
+  site/data/<model>/projector/groups.bin    one byte per word: its k-means group
+  site/data/<model>/projector.json          layout table, PCA variance explained, group names, settings
 
 Layouts (all from the same unit-length vectors, the ones the page uses):
   - PCA, top 10 components, plain and "spherized" (centered, then each vector scaled to length 1)
@@ -144,25 +145,27 @@ def build(model, n_points, seed):
     labels = remap[labels]
     print(f"[{model}] k-means done in {time.time() - t:.1f}s")
 
-    offset, table = 0, []
-    parts = []
+    # One small file per layout, so the page can show the first cloud fast and fetch the others on demand.
+    folder = DATA / model / "projector"
+    folder.mkdir(exist_ok=True)
+    table, total = [], 0
     for b, meta in zip(blocks, info):
-        a = to_int16(b)
-        table.append({**meta, "offset": offset})
-        parts.append(a.tobytes())
-        offset += a.nbytes
-    parts.append(labels.astype(np.uint8).tobytes())
-    out_bin = DATA / model / "projector.bin"
-    out_bin.write_bytes(b"".join(parts))
+        f = folder / f"{meta['key']}.bin"
+        f.write_bytes(to_int16(b).tobytes())
+        table.append({**meta, "file": f"data/{model}/projector/{f.name}"})
+        total += f.stat().st_size
+    g = folder / "groups.bin"
+    g.write_bytes(labels.astype(np.uint8).tobytes())
+    total += g.stat().st_size
     out = {
-        "note": "Layouts of our word vectors for the 'Explore in 3D' view. int16 coordinates, row-major per layout "
-                "(value / 32767), then one uint8 cluster id per word.",
+        "note": "Layouts of our word vectors for the 'Explore in 3D' view. Each layout file holds int16 coordinates, "
+                "row-major (value / 32767); groups.bin holds one uint8 k-means group per word.",
         "points": len(ids),
         "top": n_points,
         # point i is vocabulary word i for i < top, then the showcase words in extra_ids
         "extra_ids": extra,
         "layouts": table,
-        "clusters_offset": offset,
+        "groups_file": f"data/{model}/projector/groups.bin",
         "clusters": clusters,
         "settings": {
             "pca": "PCA of the unit-length vectors (centered); 'pca-sphere' also scales each centered vector to length 1",
@@ -172,7 +175,7 @@ def build(model, n_points, seed):
         },
     }
     (DATA / model / "projector.json").write_text(json.dumps(out, separators=(",", ":")))
-    print(f"[{model}] wrote {out_bin.relative_to(ROOT)} ({out_bin.stat().st_size / 1e6:.2f} MB)")
+    print(f"[{model}] wrote {folder.relative_to(ROOT)}/ ({total / 1e6:.2f} MB in {len(table) + 1} files)")
 
 
 def main():
