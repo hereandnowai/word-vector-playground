@@ -1,0 +1,10 @@
+{
+  "name": "word-vector-playground-training",
+  "private": true,
+  "description": "Offline helpers for the Word Vector Playground (UMAP layout for the 3D view).",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "umap-js": "1.4.0"
+  }
+}

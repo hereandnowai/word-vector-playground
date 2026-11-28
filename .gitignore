@@ -5,3 +5,4 @@ __pycache__/
 training/data/
 training/models/
 training/logs-*.txt
+training/node_modules/
