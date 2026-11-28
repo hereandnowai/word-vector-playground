@@ -40,7 +40,13 @@ The quote "You shall know a word by the company it keeps" is from J. R. Firth (1
 - [gensim](https://radimrehurek.com/gensim/) by Radim Řehůřek and contributors (LGPL-2.1): training and the analogy
   test.
 - [NumPy](https://numpy.org/) (BSD-3-Clause).
-- The website uses no libraries, fonts or trackers: plain HTML, CSS and JavaScript.
+- [scikit-learn](https://scikit-learn.org/) (BSD-3-Clause): PCA, t-SNE and k-means for the 3D view, precomputed
+  offline (`training/build_projector.py`).
+- [umap-js](https://github.com/PAIR-code/umap-js) (Apache-2.0 per its LICENSE file; its package.json says MIT): UMAP
+  layouts for the 3D view, precomputed offline (`training/umap_layout.mjs`). Not shipped with the website.
+- [three.js](https://threejs.org/) r170 by the three.js authors (MIT): draws the 3D view. Vendored in
+  `site/vendor/three-0.170.0/` with its LICENSE; the only change is the import path at the top of `OrbitControls.js`.
+- Apart from three.js, the website uses no libraries, fonts or trackers: plain HTML, CSS and JavaScript.
 
 ## Brand
 

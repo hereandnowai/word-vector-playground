@@ -24,15 +24,28 @@ Explained simply. Nothing to install, no account, no tracking.
 - **Map of meaning.** Groups of words (king, queen, man, woman; royalty and family, countries and capitals, verbs by tense, animals and
   numbers) squashed from 300 numbers to 2 with PCA. Add your own words, remove words, and switch on arrows
   between pairs (man → woman, king → queen) to see the shared "direction" of meaning.
+- **Explore the space in 3D.** A point cloud of our 10,000 most common words (plus a few words from the examples)
+  that you can turn, zoom and move, with the mouse or with your fingers. Switch between 3D and 2D and between four
+  ways of squashing 300 numbers down to 3: **PCA** (pick which components go on x, y and z; the share of the spread
+  each one keeps is shown), **t-SNE**, **UMAP**, and **your own axes** (each axis runs from one word to another, e.g.
+  x = man → woman, y = small → big; several words on one side are averaged). Search the cloud, click a dot to list its
+  closest words (cosine similarity in all 300 numbers, the same numbers as "Nearest words") with lines to them,
+  isolate those words (PCA is then worked out again for just them), color dots by group (k-means clusters) or by how
+  common the word is, spherize, auto-rotate and labels on or off. It follows the Skip-gram/CBOW switch and loads only
+  when you scroll to it.
 - **How it works.** CBOW and Skip-gram explained simply, with diagrams, and a link to the 2013 paper.
 - **Honest notes.** Our analogy scores, what word vectors get wrong (one vector per word, bias learned from text).
 - **Shareable links.** `?a=king&b=man&c=woman` or `?w=cat` opens the page with your words.
 - **Light and dark.** Light by default; dark is one click away and remembered on your device.
 - **Phones, keyboards and screen readers.** Responsive layout, labelled controls, visible focus, reduced motion.
-- **Private and fast.** Plain HTML, CSS and JavaScript, no libraries, no third-party fonts, no analytics. The page
-  downloads about 6.3 MB of word vectors once (another 6.1 MB only if you switch model), from this site, and does all the maths on your device.
+- **Private and fast.** Plain HTML, CSS and JavaScript, no third-party fonts, no analytics. The only library is
+  three.js (for the 3D view), served from this site. The page downloads about 6.3 MB of word vectors once (another
+  6.1 MB only if you switch model), from this site, and does all the maths on your device. The 3D view adds about
+  1.4 MB (three.js and the precomputed layouts), loaded only when you scroll to it.
 
 ![Word arithmetic: king − man + woman ≈ queen](docs/screenshots/arithmetic.png)
+
+![Explore the space in 3D: 10,000 words, UMAP layout, "music" selected with its closest words](docs/screenshots/projector.png)
 
 ## Our model
 
@@ -106,6 +119,19 @@ mirror (politely: at most three requests at a time, with pauses).
   The int8 vectors keep a cosine similarity of at least 0.9998 with the originals.
 - **In the browser:** `site/app.js` turns the integers back into vectors, then compares your query with every word
   (cosine similarity) in a few milliseconds. The map runs PCA on the words you chose.
+- **The 3D view:** `training/build_projector.py` reads the same int8 vectors the site ships and precomputes, for each
+  model, PCA (top 10 components, plain and spherized), t-SNE in 2D and 3D (scikit-learn, cosine distance, perplexity
+  30), UMAP in 2D and 3D (`training/umap_layout.mjs`, umap-js, cosine distance, 15 neighbors) and 12 k-means groups.
+  They are stored as 16-bit integers in `site/data/<model>/projector.bin` (0.6 MB each) with
+  `projector.json`. `site/projector.js` draws them with three.js and computes the rest live: your own axes, the PCA
+  of isolated words, and every cosine similarity. To rebuild the layouts (about 3 minutes on a laptop):
+
+  ```bash
+  cd training
+  ../.venv/bin/pip install -r requirements-projector.txt   # NumPy + scikit-learn
+  npm install                                             # umap-js (pinned in package.json)
+  ../.venv/bin/python build_projector.py
+  ```
 
 ## Credits
 
@@ -114,7 +140,10 @@ mirror (politely: at most three requests at a time, with pauses).
 - **Paper:** Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean. *Efficient Estimation of Word Representations in
   Vector Space*, 2013. https://arxiv.org/abs/1301.3781
 - **Analogy test:** `questions-words.txt` from the original word2vec release (Apache-2.0), via gensim.
-- **Software:** gensim (LGPL-2.1) and NumPy (BSD-3-Clause) for training.
+- **Software:** gensim (LGPL-2.1) and NumPy (BSD-3-Clause) for training; scikit-learn (BSD-3-Clause) for PCA, t-SNE
+  and k-means, and umap-js (Apache-2.0 in its LICENSE file, MIT in its package.json) for UMAP, both only to precompute
+  the 3D layouts. The website uses [three.js](https://threejs.org/) r170 (MIT), vendored unchanged in
+  `site/vendor/three-0.170.0/` with its license (one import path in `OrbitControls.js` points at the local file).
 
 ## About HERE AND NOW AI
 

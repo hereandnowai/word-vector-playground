@@ -25,8 +25,10 @@ jobs:
       - name: Check the site files are all there
         run: |
           test -e site/.nojekyll || { echo "missing site/.nojekyll"; exit 1; }
-          for f in index.html style.css app.js favicon.png hereandnowai-mark.png og.png data/meta.json data/vocab.json \
-                   data/skipgram/vectors.bin data/skipgram/scales.bin data/cbow/vectors.bin data/cbow/scales.bin; do
+          for f in index.html style.css app.js projector.js favicon.png hereandnowai-mark.png og.png data/meta.json data/vocab.json \
+                   data/skipgram/vectors.bin data/skipgram/scales.bin data/cbow/vectors.bin data/cbow/scales.bin \
+                   data/skipgram/projector.bin data/skipgram/projector.json data/cbow/projector.bin data/cbow/projector.json \
+                   vendor/three-0.170.0/three.module.min.js vendor/three-0.170.0/OrbitControls.js vendor/three-0.170.0/LICENSE; do
             test -s "site/$f" || { echo "missing site/$f"; exit 1; }
           done
       - uses: actions/configure-pages@v5
