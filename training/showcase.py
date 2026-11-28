@@ -61,16 +61,17 @@ PAIRS = {  # pairs drawn as arrows in the video: the analogy is the parallel arr
 }
 
 
-def analogy(kv, a, b, c, topn=5):
+def analogy(kv, a, b, c, topn=5, restrict=None):
     if any(w not in kv.key_to_index for w in (a, b, c)):
         return None
-    return [(w, round(float(s), 4)) for w, s in kv.most_similar(positive=[a, c], negative=[b], topn=topn)]
+    return [(w, round(float(s), 4)) for w, s in kv.most_similar(positive=[a, c], negative=[b], topn=topn,
+                                                                       restrict_vocab=restrict)]
 
 
-def showcase(kv):
+def showcase(kv, restrict=None):
     rows = []
     for a, b, c, exp in ANALOGIES:
-        res = analogy(kv, a, b, c)
+        res = analogy(kv, a, b, c, restrict=restrict)
         if res is None:
             rows.append({"query": f"{a} - {b} + {c}", "expected": exp, "status": "out of vocabulary"})
             continue
@@ -80,7 +81,8 @@ def showcase(kv):
                      "rank_of_expected": rank, "status": "hit" if rank == 1 else ("top5" if rank else "miss"),
                      "cos_expected": round(float(kv.similarity(exp, words[0])), 4) if exp in kv.key_to_index
                      else None})
-    nn = {w: [(x, round(float(s), 4)) for x, s in kv.most_similar(w, topn=10)] for w in NEIGHBOURS
+    nn = {w: [(x, round(float(s), 4)) for x, s in kv.most_similar(w, topn=10, restrict_vocab=restrict)]
+          for w in NEIGHBOURS
           if w in kv.key_to_index}
     sims = {f"{x}~{y}": round(float(kv.similarity(x, y)), 4)
             for x, y in [("cat", "dog"), ("cat", "kitten"), ("cat", "carburettor"), ("cat", "car"),
@@ -118,7 +120,20 @@ def clusters(kv):
            "all": [{"word": w, "group": g, "xyz": [round(float(v), 4) for v in p3[i]],
                     "xy": [round(float(v), 4) for v in p3[i][:2]]} for i, (w, g) in enumerate(zip(words, groups))],
            "per_group": {}, "pairs": PAIRS}
-    for g, ws in list(CLUSTERS.items()) + [("countries+capitals", CLUSTERS["countries"] + CLUSTERS["capitals"])]:
+    # How parallel are the arrows? Cosine between each pair's difference vector and the first pair's.
+    par = {}
+    for kind, prs in PAIRS.items():
+        prs = [p for p in prs if all(w in kv.key_to_index for w in p)]
+        ref = kv.get_vector(prs[0][1], norm=True) - kv.get_vector(prs[0][0], norm=True)
+        par[kind] = {"reference": f"{prs[0][0]}->{prs[0][1]}", "cosine_with_reference": {
+            f"{a}->{b}": round(float(np.dot(d, ref) / np.linalg.norm(d) / np.linalg.norm(ref)), 4)
+            for a, b in prs[1:] for d in [kv.get_vector(b, norm=True) - kv.get_vector(a, norm=True)]}}
+    out["parallel_arrows"] = par
+    out["parallel_note"] = ("cosine between difference vectors in the full 300-dimensional space "
+                            "(1 = exactly parallel, 0 = unrelated); random directions give about 0")
+    extra = [("countries+capitals", CLUSTERS["countries"] + CLUSTERS["capitals"]),
+             ("king-queen-man-woman", ["king", "queen", "man", "woman"])]
+    for g, ws in list(CLUSTERS.items()) + extra:
         ws = [w for w in ws if w in kv.key_to_index]
         Xg = np.stack([kv.get_vector(w, norm=True) for w in ws])
         pg, varg = pca(Xg, 3)
@@ -130,8 +145,8 @@ def clusters(kv):
     return out
 
 
-def export(kv, n, dest):
-    dest.mkdir(parents=True, exist_ok=True)
+def export(kv, n, dest, arch):
+    (dest / arch).mkdir(parents=True, exist_ok=True)
     words = []
     for w in kv.index_to_key:  # already sorted by frequency
         if len(w) >= 1:
@@ -141,9 +156,12 @@ def export(kv, n, dest):
     X = np.stack([kv.get_vector(w, norm=True) for w in words]).astype(np.float32)
     scale = np.abs(X).max(1, keepdims=True) / 127.0
     q = np.round(X / scale).astype(np.int8)
-    (dest / "vectors.bin").write_bytes(q.tobytes())
-    (dest / "scales.bin").write_bytes(scale.astype(np.float32).ravel().tobytes())
-    (dest / "vocab.json").write_text(json.dumps(words, separators=(",", ":")))
+    (dest / arch / "vectors.bin").write_bytes(q.tobytes())
+    (dest / arch / "scales.bin").write_bytes(scale.astype(np.float32).ravel().tobytes())
+    vocab = json.dumps(words, separators=(",", ":"))
+    if (dest / "vocab.json").exists() and (dest / "vocab.json").read_text() != vocab:
+        raise SystemExit("vocab.json differs between the exported models")
+    (dest / "vocab.json").write_text(vocab)
     # Quality check of the quantisation: cosine between the float and the int8 vectors.
     deq = q.astype(np.float32) * scale
     deq /= np.linalg.norm(deq, axis=1, keepdims=True)
@@ -157,11 +175,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model")
     ap.add_argument("--export", type=int, default=0)
+    ap.add_argument("--clusters-out", default="clusters.json")
     ap.add_argument("--clusters", action="store_true")
+    ap.add_argument("--restrict", type=int, default=30000,
+                    help="answers come from the N most common words (as on the website); 0 = all words")
     a = ap.parse_args()
     kv = KeyedVectors.load(a.model)
     name = Path(a.model).stem
-    sc = showcase(kv)
+    sc = showcase(kv, a.restrict or None)
+    sc["restrict_vocab"] = a.restrict or None
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / f"showcase-{name}.json").write_text(json.dumps(sc, indent=2))
     hits = sum(r.get("status") == "hit" for r in sc["analogies"])
@@ -171,11 +193,13 @@ def main():
     if a.clusters:
         cl = clusters(kv)
         cl["model"] = name
-        (ROOT / "results" / "clusters.json").write_text(json.dumps(cl, indent=1))
+        (ROOT / "results" / a.clusters_out).write_text(json.dumps(cl, indent=1))
     if a.export:
-        info = export(kv, a.export, ROOT / "site" / "data")
+        arch = name.rsplit("-", 1)[1]
+        info = export(kv, a.export, ROOT / "site" / "data", arch)
         info["model"] = name
-        (ROOT / "results" / "export.json").write_text(json.dumps(info, indent=2))
+        info["files"] = [f"site/data/{arch}/vectors.bin", f"site/data/{arch}/scales.bin", "site/data/vocab.json"]
+        (ROOT / "results" / f"export-{arch}.json").write_text(json.dumps(info, indent=2))
         print(info)
 
 
