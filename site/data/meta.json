@@ -1,0 +1,445 @@
+{
+ "models": [
+  {
+   "key": "skipgram",
+   "label": "Skip-gram",
+   "default": true,
+   "train_time_label": "15 minutes",
+   "files": {
+    "vectors": "data/skipgram/vectors.bin",
+    "scales": "data/skipgram/scales.bin"
+   }
+  },
+  {
+   "key": "cbow",
+   "label": "CBOW",
+   "default": false,
+   "train_time_label": "4 minutes",
+   "files": {
+    "vectors": "data/cbow/vectors.bin",
+    "scales": "data/cbow/scales.bin"
+   }
+  }
+ ],
+ "model": {
+  "name": "wiki-skipgram",
+  "arch_label": "Skip-gram",
+  "corpus_short": "Wikipedia",
+  "corpus_words": 124301826,
+  "corpus_words_label": "124 million",
+  "train_time_label": "15 minutes",
+  "download_mb": 6.3
+ },
+ "scores": [
+  {
+   "label": "Skip-gram, Wikipedia (124 million words)",
+   "semantic": 0.7364,
+   "syntactic": 0.6497,
+   "total": 0.6816,
+   "shipped": true
+  },
+  {
+   "label": "CBOW, Wikipedia (124 million words)",
+   "semantic": 0.6321,
+   "syntactic": 0.668,
+   "total": 0.6548,
+   "shipped": true
+  },
+  {
+   "label": "Skip-gram, public-domain books (93 million words)",
+   "semantic": 0.4061,
+   "syntactic": 0.6397,
+   "total": 0.5972,
+   "shipped": false
+  },
+  {
+   "label": "CBOW, public-domain books (93 million words)",
+   "semantic": 0.3104,
+   "syntactic": 0.6703,
+   "total": 0.6048,
+   "shipped": false
+  },
+  {
+   "label": "Skip-gram, Wikipedia (17 million words)",
+   "semantic": 0.3405,
+   "syntactic": 0.3892,
+   "total": 0.373,
+   "shipped": false
+  },
+  {
+   "label": "CBOW, Wikipedia (17 million words)",
+   "semantic": 0.3144,
+   "syntactic": 0.4278,
+   "total": 0.3901,
+   "shipped": false
+  }
+ ],
+ "facts": [
+  [
+   "Text",
+   "Wikipedia (fil9: the first 10^9 bytes of the English Wikipedia dump of March 2006, cleaned)"
+  ],
+  [
+   "Size",
+   "124,301,826 words; 218,316 different words seen at least 5 times"
+  ],
+  [
+   "Models",
+   "Skip-gram and CBOW, 300 numbers per word, window 5, 10 negative samples, 5 passes over the text"
+  ],
+  [
+   "Training",
+   "Skip-gram 15 minutes, CBOW 4 minutes on a Apple M4 Max laptop CPU (16 cores, no GPU)"
+  ],
+  [
+   "On this page",
+   "the 20,000 most common words, stored as small whole numbers (int8) to keep the download small; answers come from these words"
+  ]
+ ],
+ "presets": [
+  {
+   "a": "king",
+   "b": "man",
+   "c": "woman",
+   "expected": "queen",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "paris",
+   "b": "france",
+   "c": "germany",
+   "expected": "berlin",
+   "hit": {
+    "cbow": true,
+    "skipgram": false
+   }
+  },
+  {
+   "a": "london",
+   "b": "england",
+   "c": "japan",
+   "expected": "tokyo",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "uncle",
+   "b": "man",
+   "c": "woman",
+   "expected": "aunt",
+   "hit": {
+    "cbow": true,
+    "skipgram": false
+   }
+  },
+  {
+   "a": "walking",
+   "b": "walk",
+   "c": "swim",
+   "expected": "swimming",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "bigger",
+   "b": "big",
+   "c": "small",
+   "expected": "smaller",
+   "hit": {
+    "cbow": false,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "better",
+   "b": "good",
+   "c": "bad",
+   "expected": "worse",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "french",
+   "b": "france",
+   "c": "germany",
+   "expected": "german",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "physicist",
+   "b": "einstein",
+   "c": "picasso",
+   "expected": "painter",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "dollar",
+   "b": "usa",
+   "c": "japan",
+   "expected": "yen",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "trees",
+   "b": "tree",
+   "c": "mouse",
+   "expected": "mice",
+   "hit": {
+    "cbow": true,
+    "skipgram": true
+   }
+  },
+  {
+   "a": "went",
+   "b": "go",
+   "c": "see",
+   "expected": "saw",
+   "hit": {
+    "cbow": false,
+    "skipgram": false
+   }
+  }
+ ],
+ "near_presets": [
+  "cat",
+  "king",
+  "computer",
+  "happy",
+  "paris",
+  "music",
+  "bank"
+ ],
+ "groups": {
+  "King, queen, man, woman": {
+   "sets": [
+    [
+     "royalty and family",
+     [
+      "king",
+      "queen",
+      "man",
+      "woman"
+     ]
+    ]
+   ],
+   "pairs": [
+    [
+     "man",
+     "woman"
+    ],
+    [
+     "king",
+     "queen"
+    ]
+   ]
+  },
+  "Royalty and family": {
+   "sets": [
+    [
+     "royalty and family",
+     [
+      "king",
+      "queen",
+      "man",
+      "woman",
+      "prince",
+      "princess",
+      "boy",
+      "girl",
+      "uncle",
+      "aunt"
+     ]
+    ]
+   ],
+   "pairs": [
+    [
+     "man",
+     "woman"
+    ],
+    [
+     "king",
+     "queen"
+    ],
+    [
+     "boy",
+     "girl"
+    ],
+    [
+     "prince",
+     "princess"
+    ],
+    [
+     "uncle",
+     "aunt"
+    ]
+   ]
+  },
+  "Countries and capitals": {
+   "sets": [
+    [
+     "countries",
+     [
+      "france",
+      "germany",
+      "italy",
+      "spain",
+      "japan",
+      "china",
+      "russia",
+      "egypt"
+     ]
+    ],
+    [
+     "capitals",
+     [
+      "paris",
+      "berlin",
+      "rome",
+      "madrid",
+      "tokyo",
+      "beijing",
+      "moscow",
+      "cairo"
+     ]
+    ]
+   ],
+   "pairs": [
+    [
+     "france",
+     "paris"
+    ],
+    [
+     "germany",
+     "berlin"
+    ],
+    [
+     "italy",
+     "rome"
+    ],
+    [
+     "spain",
+     "madrid"
+    ],
+    [
+     "japan",
+     "tokyo"
+    ],
+    [
+     "russia",
+     "moscow"
+    ],
+    [
+     "egypt",
+     "cairo"
+    ],
+    [
+     "greece",
+     "athens"
+    ]
+   ]
+  },
+  "Verbs by tense": {
+   "sets": [
+    [
+     "verbs",
+     [
+      "walk",
+      "walked",
+      "walking",
+      "swim",
+      "swam",
+      "swimming",
+      "run",
+      "ran",
+      "running",
+      "eat",
+      "ate",
+      "eating",
+      "write",
+      "wrote",
+      "writing"
+     ]
+    ]
+   ],
+   "pairs": [
+    [
+     "walk",
+     "walked"
+    ],
+    [
+     "swim",
+     "swam"
+    ],
+    [
+     "run",
+     "ran"
+    ],
+    [
+     "eat",
+     "ate"
+    ],
+    [
+     "write",
+     "wrote"
+    ]
+   ]
+  },
+  "Animals and numbers": {
+   "sets": [
+    [
+     "animals",
+     [
+      "cat",
+      "dog",
+      "horse",
+      "cow",
+      "lion",
+      "tiger",
+      "wolf",
+      "fox",
+      "rabbit",
+      "mouse",
+      "bird",
+      "fish"
+     ]
+    ],
+    [
+     "numbers",
+     [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten"
+     ]
+    ]
+   ],
+   "pairs": []
+  }
+ },
+ "score_note": "Not directly comparable with the paper: different text and settings, and (like the paper) only questions whose words are all among the 30,000 most common words count (13,144 of 19,544 here). Over all 19,544 questions, counting unknown words as wrong: Skip-gram 53.6%, CBOW 57.6%.",
+ "credit": "Word vectors trained by HERE AND NOW AI on Wikipedia text, CC BY-SA. See the credits on GitHub."
+}

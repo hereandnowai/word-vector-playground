@@ -152,7 +152,8 @@
   function drawMap() {
     var svg = $('#map');
     while (svg.lastChild && svg.lastChild.nodeName !== 'desc') svg.removeChild(svg.lastChild);
-    var W = 800, H = window.matchMedia('(max-width: 560px)').matches ? 800 : 500;
+    var small = window.matchMedia('(max-width: 560px)').matches;
+    var W = small ? 400 : 800, H = small ? 400 : 500;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var ws = mapState.words.filter(function (w) { return idx(w) >= 0; });
     renderWordChips();
@@ -165,7 +166,7 @@
     var P = pca2(ws.map(function (w) { return vec(idx(w)); }));
     var xs = P.map(function (p) { return p[0]; }), ys = P.map(function (p) { return p[1]; });
     var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
-    var padX = 90, padY = 40;
+    var padX = small ? 64 : 90, padY = small ? 30 : 40;
     var sc = Math.min((W - 2 * padX) / ((maxX - minX) || 1), (H - 2 * padY) / ((maxY - minY) || 1));
     var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
     var pos = P.map(function (p) { return [W / 2 + (p[0] - cx) * sc, H / 2 - (p[1] - cy) * sc]; });
@@ -179,6 +180,7 @@
       e.setAttribute('x1', l[0]); e.setAttribute('y1', l[1]); e.setAttribute('x2', l[2]); e.setAttribute('y2', l[3]); e.setAttribute('class', 'axis');
       svg.appendChild(e);
     });
+    var segs = [];
     if (mapState.arrows) {
       mapState.pairs.forEach(function (pr) {
         var p0 = at[pr[0]], p1 = at[pr[1]];
@@ -188,13 +190,23 @@
         e.setAttribute('x1', p0[0] + dx / L * r); e.setAttribute('y1', p0[1] + dy / L * r);
         e.setAttribute('x2', p1[0] - dx / L * r); e.setAttribute('y2', p1[1] - dy / L * r);
         e.setAttribute('class', 'arrow'); e.setAttribute('stroke', 'var(--teal)'); e.setAttribute('marker-end', 'url(#head)');
+        segs.push([p0[0], p0[1], p1[0], p1[1]]);
         svg.appendChild(e);
       });
     }
     var boxes = [];
     pos.forEach(function (p) { boxes.push([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]); });
-    function free(b) {
+    function hitsSeg(b, sg) {
+      // Does the segment cross the box? Sample along it (labels are small, arrows are short).
+      for (var t = 0; t <= 1; t += 0.02) {
+        var x = sg[0] + (sg[2] - sg[0]) * t, y = sg[1] + (sg[3] - sg[1]) * t;
+        if (x > b[0] - 2 && x < b[2] + 2 && y > b[1] - 2 && y < b[3] + 2) return true;
+      }
+      return false;
+    }
+    function free(b, strict) {
       if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) return false;
+      if (strict && segs.some(function (sg) { return hitsSeg(b, sg); })) return false;
       return boxes.every(function (o) { return b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]; });
     }
     ws.forEach(function (w, i) {
@@ -210,13 +222,17 @@
     ws.forEach(function (w, i) {
       var p = pos[i], tw = w.length * 7.6 + 4, th = 16;
       var cands = [[p[0] + 11, p[1] + 5, 'start'], [p[0] - 11, p[1] + 5, 'end'], [p[0], p[1] - 13, 'middle'], [p[0], p[1] + 23, 'middle'],
-        [p[0] + 11, p[1] - 9, 'start'], [p[0] - 11, p[1] + 19, 'end'], [p[0] + 11, p[1] + 19, 'start'], [p[0] - 11, p[1] - 9, 'end']];
+        [p[0] + 11, p[1] - 9, 'start'], [p[0] - 11, p[1] + 19, 'end'], [p[0] + 11, p[1] + 19, 'start'], [p[0] - 11, p[1] - 9, 'end'],
+        [p[0], p[1] - 24, 'middle'], [p[0], p[1] + 34, 'middle']];
       var pick = null;
-      for (var k = 0; k < cands.length; k++) {
-        var cd = cands[k], x0 = cd[2] === 'start' ? cd[0] : cd[2] === 'end' ? cd[0] - tw : cd[0] - tw / 2;
-        var b = [x0, cd[1] - th + 3, x0 + tw, cd[1] + 3];
-        if (free(b)) { pick = cd; boxes.push(b); break; }
-      }
+      [true, false].some(function (strict) {
+        for (var k = 0; k < cands.length; k++) {
+          var cd = cands[k], x0 = cd[2] === 'start' ? cd[0] : cd[2] === 'end' ? cd[0] - tw : cd[0] - tw / 2;
+          var b = [x0, cd[1] - th + 3, x0 + tw, cd[1] + 3];
+          if (free(b, strict)) { pick = cd; boxes.push(b); return true; }
+        }
+        return false;
+      });
       if (!pick) pick = cands[0];
       var t = document.createElementNS(SVGNS, 'text');
       t.setAttribute('x', pick[0]); t.setAttribute('y', pick[1]); t.setAttribute('text-anchor', pick[2]); t.setAttribute('class', 'lbl');
@@ -254,46 +270,100 @@
   function fetchBuf(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }); }
   function fetchJson(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
 
-  Promise.all([fetchJson('data/meta.json'), fetchJson('data/vocab.json'), fetchBuf('data/vectors.bin'), fetchBuf('data/scales.bin')])
-    .then(function (res) {
-      var meta = res[0], words = res[1], q = new Int8Array(res[2]), scales = new Float32Array(res[3]);
-      var N = words.length, D = q.length / N, V = new Float32Array(q.length);
+  var cache = {};
+  function loadModel(key) {
+    var mo = state.meta.models.filter(function (m) { return m.key === key; })[0];
+    if (cache[key]) return Promise.resolve(cache[key]);
+    return Promise.all([fetchBuf(mo.files.vectors), fetchBuf(mo.files.scales)]).then(function (res) {
+      var q = new Int8Array(res[0]), scales = new Float32Array(res[1]);
+      var N = state.words.length, D = q.length / N, V = new Float32Array(q.length);
       for (var i = 0; i < N; i++) {
         var s = scales[i], o = i * D, n2 = 0;
         for (var d = 0; d < D; d++) { var x = q[o + d] * s; V[o + d] = x; n2 += x * x; }
         n2 = Math.sqrt(n2) || 1;
         for (d = 0; d < D; d++) V[o + d] /= n2;
-        state.index.set(words[i], i);
       }
-      Object.assign(state, { words: words, V: V, N: N, D: D, meta: meta });
-      init();
+      cache[key] = { V: V, D: D };
+      return cache[key];
+    });
+  }
+  function useModel(key, first) {
+    var btns = document.querySelectorAll('#model-switch button');
+    btns.forEach(function (b) { b.disabled = true; });
+    var note = $('#model-note');
+    if (!cache[key] && !first) note.textContent = 'Loading the ' + labelOf(key) + ' vectors…';
+    return loadModel(key).then(function (m) {
+      state.V = m.V; state.D = m.D; state.model = key;
+      btns.forEach(function (b) { b.disabled = false; b.setAttribute('aria-checked', String(b.dataset.model === key)); });
+      note.textContent = key === 'skipgram' ? 'Skip-gram: each word guesses its neighbours.' : 'CBOW: the neighbours guess the middle word.';
+      renderStats(); renderPresets();
+      if (!first) { runArith(false); runNear($('#wn').value, false); drawMap(); }
+    }).catch(function (e) {
+      btns.forEach(function (b) { b.disabled = false; });
+      note.innerHTML = '<span class="error">Could not load that model (' + esc(e.message) + ').</span>';
+    });
+  }
+  function labelOf(key) { return state.meta.models.filter(function (m) { return m.key === key; })[0].label; }
+
+  Promise.all([fetchJson('data/meta.json'), fetchJson('data/vocab.json')])
+    .then(function (res) {
+      var meta = res[0], words = res[1];
+      words.forEach(function (w, i) { state.index.set(w, i); });
+      Object.assign(state, { words: words, N: words.length, meta: meta });
+      var def = meta.models.filter(function (m) { return m.default; })[0] || meta.models[0];
+      return useModel(def.key, true).then(init);
     })
     .catch(function (e) {
       $('#loading').innerHTML = '<span class="error">Could not load the word vectors (' + esc(e.message) + '). Please reload the page.</span>';
     });
 
-  function init() {
-    var m = state.meta, mo = m.model;
-    document.querySelectorAll('[data-dims]').forEach(function (el) { el.textContent = state.D; });
-    document.querySelectorAll('[data-corpus-words]').forEach(function (el) { el.textContent = mo.corpus_words_label; });
+  function renderStats() {
+    var mo = state.meta.model, cur = state.meta.models.filter(function (m) { return m.key === state.model; })[0];
     $('#stats').innerHTML = [
       '<strong>' + fmt(state.N) + '</strong> words',
       '<strong>' + state.D + '</strong> numbers per word',
       'learned from <strong>' + mo.corpus_words_label + '</strong> words of ' + esc(mo.corpus_short),
-      '<strong>' + esc(mo.arch_label) + '</strong> model, trained in <strong>' + esc(mo.train_time_label) + '</strong> on a laptop CPU',
-      'about <strong>' + mo.download_mb + ' MB</strong> to download'
+      '<strong>' + esc(cur.label) + '</strong> trained in <strong>' + esc(cur.train_time_label) + '</strong> on a laptop CPU',
+      'about <strong>' + mo.download_mb + ' MB</strong> per model'
     ].map(function (s) { return '<li>' + s + '</li>'; }).join('');
+  }
+  function renderPresets() {
+    $('#presets').innerHTML = state.meta.presets.map(function (p) {
+      var hit = p.hit[state.model];
+      return '<li><button type="button" class="chip" data-a="' + esc(p.a) + '" data-b="' + esc(p.b) + '" data-c="' + esc(p.c) + '" aria-pressed="false">' +
+        esc(p.a) + ' − ' + esc(p.b) + ' + ' + esc(p.c) + (hit ? '' : ' <span class="miss">(a miss)</span>') + '</button></li>';
+    }).join('');
+    markPreset(norm($('#wa').value), norm($('#wb').value), norm($('#wc').value));
+  }
+
+  function init() {
+    var m = state.meta, mo = m.model;
+    $('#model-switch').innerHTML = m.models.map(function (x) {
+      return '<button type="button" role="radio" data-model="' + x.key + '" aria-checked="' + (x.key === state.model) + '">' + esc(x.label) + '</button>';
+    }).join('');
+    $('#model-switch').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-model]');
+      if (b && b.dataset.model !== state.model) useModel(b.dataset.model);
+    });
+    $('#model-switch').addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var keys = m.models.map(function (x) { return x.key; }), i = keys.indexOf(state.model);
+      var next = keys[(i + (e.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length];
+      useModel(next).then(function () { $('#model-switch [data-model="' + next + '"]').focus(); });
+      e.preventDefault();
+    });
+    renderStats();
+    document.querySelectorAll('[data-dims]').forEach(function (el) { el.textContent = state.D; });
+    document.querySelectorAll('[data-corpus-words]').forEach(function (el) { el.textContent = mo.corpus_words_label; });
     $('#scores tbody').innerHTML = m.scores.map(function (r) {
-      return '<tr' + (r.shipped ? ' style="font-weight:700"' : '') + '><td>' + esc(r.label) + (r.shipped ? ' (this page)' : '') + '</td><td class="num">' + pct(r.semantic) +
+      return '<tr' + (r.shipped ? ' style="font-weight:700"' : '') + '><td>' + esc(r.label) + (r.shipped ? ' (on this page)' : '') + '</td><td class="num">' + pct(r.semantic) +
         '</td><td class="num">' + pct(r.syntactic) + '</td><td class="num">' + pct(r.total) + '</td></tr>';
     }).join('');
     $('#facts').innerHTML = m.facts.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('');
     $('#credit').textContent = m.credit;
+    $('#score-note').textContent = m.score_note;
 
-    $('#presets').innerHTML = m.presets.map(function (p) {
-      return '<li><button type="button" class="chip" data-a="' + esc(p.a) + '" data-b="' + esc(p.b) + '" data-c="' + esc(p.c) + '" aria-pressed="false">' +
-        esc(p.a) + ' − ' + esc(p.b) + ' + ' + esc(p.c) + (p.hit ? '' : ' <span class="miss">(a miss)</span>') + '</button></li>';
-    }).join('');
+    renderPresets();
     $('#near-presets').innerHTML = m.near_presets.map(function (w) { return '<li><button type="button" class="chip" data-near="' + esc(w) + '">' + esc(w) + '</button></li>'; }).join('');
     $('#groups').innerHTML = Object.keys(m.groups).map(function (g) { return '<li><button type="button" class="chip" data-group="' + esc(g) + '" aria-pressed="false">' + esc(g) + '</button></li>'; }).join('');
 

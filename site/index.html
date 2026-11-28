@@ -69,6 +69,11 @@
     <ul class="stats" id="stats" aria-label="About our model">
       <li class="loading" id="loading"><span class="dot" aria-hidden="true"></span> Loading our word vectors…</li>
     </ul>
+    <div class="model-row">
+      <span class="model-label" id="model-label">Model</span>
+      <div class="seg" id="model-switch" role="radiogroup" aria-labelledby="model-label"></div>
+      <span class="hint" id="model-note" aria-live="polite"></span>
+    </div>
   </section>
 
   <div class="grid">
@@ -132,8 +137,9 @@
             <button class="btn ghost" type="button" id="arrows" aria-pressed="true">Arrows on</button>
             <button class="btn ghost" type="button" id="clearmap">Clear</button>
           </div>
-          <p class="hint" style="margin-top:0.6rem">Arrows join word pairs (man → woman, king → queen). When they point the
-            same way, the model has learned the same "direction" of meaning for both pairs.</p>
+          <p class="hint" style="margin-top:0.6rem">Arrows join word pairs (man → woman, king → queen). When they point a
+            similar way, the model has learned a shared "direction" of meaning. The map is a flat shadow of
+            <span data-dims>300</span> dimensions, so it shows the big picture, not every detail.</p>
         </div>
       </div>
     </section>
@@ -191,9 +197,9 @@
           in similar places end up with similar numbers.</li>
       </ol>
       <div class="callout"><strong>Why does king − man + woman land near queen?</strong> The step from "man" to "woman" and
-        the step from "king" to "queen" end up pointing in nearly the same direction. Take "king", remove the "man"
-        direction, add the "woman" direction, and the closest word is (often) "queen". The three input words themselves
-        are left out of the answer, as in the paper's test.</div>
+        the step from "king" to "queen" share part of their direction: not perfectly parallel, but far more alike than two
+        random directions. Take "king", remove "man", add "woman", and the closest word is (often) "queen". The three
+        input words themselves are left out of the answer, as in the paper's test.</div>
     </section>
 
     <section class="card" aria-labelledby="model-h">
@@ -205,8 +211,8 @@
         <thead><tr><th scope="col">Model</th><th scope="col">Meaning</th><th scope="col">Grammar</th><th scope="col">All</th></tr></thead>
         <tbody><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
       <dl class="facts" id="facts"></dl>
-      <p class="hint">An answer only counts if the expected word is the model's top pick (exact match), among the 30,000
-        most common words. The paper trained on far more text, so its scores are higher.</p>
+      <p class="hint">An answer counts only if the expected word is the model's top pick (exact match).
+        <span id="score-note"></span></p>
     </section>
 
     <section class="card" aria-labelledby="limits-h">
