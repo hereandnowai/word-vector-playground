@@ -1,0 +1,14 @@
+{
+  "words": 20000,
+  "dims": 300,
+  "bytes_vectors": 6000000,
+  "quantisation": "int8 per word, one float32 scale per word, unit-length vectors",
+  "quantisation_cosine_min": 0.99988,
+  "quantisation_cosine_mean": 0.99997,
+  "model": "wiki-cbow",
+  "files": [
+    "site/data/cbow/vectors.bin",
+    "site/data/cbow/scales.bin",
+    "site/data/vocab.json"
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "name": "text8",
+  "arch": "skipgram",
+  "corpus_files": [
+    "data/text8.lines"
+  ],
+  "corpus_words": 17005207,
+  "vocab_size": 71290,
+  "settings": {
+    "vector_size": 300,
+    "window": 5,
+    "min_count": 5,
+    "negative_samples": 10,
+    "hierarchical_softmax": false,
+    "subsample": 0.0001,
+    "epochs": 5,
+    "alpha": 0.025,
+    "min_alpha": 0.0001,
+    "workers": 16,
+    "seed": 1301,
+    "sentence_length": 10000
+  },
+  "timing_seconds": {
+    "vocab": 2.7,
+    "train": 144.4,
+    "eval": 32.5
+  },
+  "words_per_second": 588877,
+  "hardware": {
+    "cpu": "Apple M4 Max",
+    "cores": 16,
+    "gpu_used": false,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.12",
+    "gensim": "4.4.0"
+  },
+  "analogy_top30k": {
+    "restrict_vocab": 30000,
+    "sections": {
+      "capital-common-countries": {
+        "correct": 268,
+        "attempted": 506,
+        "accuracy": 0.5296
+      },
+      "capital-world": {
+        "correct": 500,
+        "attempted": 1411,
+        "accuracy": 0.3544
+      },
+      "currency": {
+        "correct": 59,
+        "attempted": 268,
+        "accuracy": 0.2201
+      },
+      "city-in-state": {
+        "correct": 344,
+        "attempted": 1571,
+        "accuracy": 0.219
+      },
+      "family": {
+        "correct": 212,
+        "attempted": 306,
+        "accuracy": 0.6928
+      },
+      "gram1-adjective-to-adverb": {
+        "correct": 84,
+        "attempted": 756,
+        "accuracy": 0.1111
+      },
+      "gram2-opposite": {
+        "correct": 51,
+        "attempted": 306,
+        "accuracy": 0.1667
+      },
+      "gram3-comparative": {
+        "correct": 650,
+        "attempted": 1260,
+        "accuracy": 0.5159
+      },
+      "gram4-superlative": {
+        "correct": 147,
+        "attempted": 506,
+        "accuracy": 0.2905
+      },
+      "gram5-present-participle": {
+        "correct": 198,
+        "attempted": 992,
+        "accuracy": 0.1996
+      },
+      "gram6-nationality-adjective": {
+        "correct": 1071,
+        "attempted": 1371,
+        "accuracy": 0.7812
+      },
+      "gram7-past-tense": {
+        "correct": 339,
+        "attempted": 1332,
+        "accuracy": 0.2545
+      },
+      "gram8-plural": {
+        "correct": 451,
+        "attempted": 992,
+        "accuracy": 0.4546
+      },
+      "gram9-plural-verbs": {
+        "correct": 187,
+        "attempted": 650,
+        "accuracy": 0.2877
+      }
+    },
+    "semantic": {
+      "correct": 1383,
+      "attempted": 4062,
+      "accuracy": 0.3405
+    },
+    "syntactic": {
+      "correct": 3178,
+      "attempted": 8165,
+      "accuracy": 0.3892
+    },
+    "total": {
+      "correct": 4561,
+      "attempted": 12227,
+      "accuracy": 0.373
+    },
+    "questions_in_file": 19544
+  },
+  "analogy_full_vocab": {
+    "restrict_vocab": null,
+    "sections": {
+      "capital-common-countries": {
+        "correct": 244,
+        "attempted": 506,
+        "accuracy": 0.4822
+      },
+      "capital-world": {
+        "correct": 767,
+        "attempted": 3564,
+        "accuracy": 0.2152
+      },
+      "currency": {
+        "correct": 94,
+        "attempted": 596,
+        "accuracy": 0.1577
+      },
+      "city-in-state": {
+        "correct": 448,
+        "attempted": 2330,
+        "accuracy": 0.1923
+      },
+      "family": {
+        "correct": 207,
+        "attempted": 420,
+        "accuracy": 0.4929
+      },
+      "gram1-adjective-to-adverb": {
+        "correct": 62,
+        "attempted": 992,
+        "accuracy": 0.0625
+      },
+      "gram2-opposite": {
+        "correct": 55,
+        "attempted": 756,
+        "accuracy": 0.0728
+      },
+      "gram3-comparative": {
+        "correct": 579,
+        "attempted": 1332,
+        "accuracy": 0.4347
+      },
+      "gram4-superlative": {
+        "correct": 127,
+        "attempted": 992,
+        "accuracy": 0.128
+      },
+      "gram5-present-participle": {
+        "correct": 157,
+        "attempted": 1056,
+        "accuracy": 0.1487
+      },
+      "gram6-nationality-adjective": {
+        "correct": 1058,
+        "attempted": 1521,
+        "accuracy": 0.6956
+      },
+      "gram7-past-tense": {
+        "correct": 297,
+        "attempted": 1560,
+        "accuracy": 0.1904
+      },
+      "gram8-plural": {
+        "correct": 439,
+        "attempted": 1332,
+        "accuracy": 0.3296
+      },
+      "gram9-plural-verbs": {
+        "correct": 164,
+        "attempted": 870,
+        "accuracy": 0.1885
+      }
+    },
+    "semantic": {
+      "correct": 1760,
+      "attempted": 7416,
+      "accuracy": 0.2373
+    },
+    "syntactic": {
+      "correct": 2938,
+      "attempted": 10411,
+      "accuracy": 0.2822
+    },
+    "total": {
+      "correct": 4698,
+      "attempted": 17827,
+      "accuracy": 0.2635
+    },
+    "questions_in_file": 19544
+  }
+}

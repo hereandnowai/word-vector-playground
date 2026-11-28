@@ -1,0 +1,1302 @@
+{
+  "analogies": [
+    {
+      "query": "king - man + woman",
+      "a": "king",
+      "b": "man",
+      "c": "woman",
+      "expected": "queen",
+      "top5": [
+        [
+          "queen",
+          0.7187
+        ],
+        [
+          "princess",
+          0.6583
+        ],
+        [
+          "prince",
+          0.5786
+        ],
+        [
+          "dowager",
+          0.55
+        ],
+        [
+          "princesses",
+          0.5471
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "queen - woman + man",
+      "a": "queen",
+      "b": "woman",
+      "c": "man",
+      "expected": "king",
+      "top5": [
+        [
+          "king",
+          0.6501
+        ],
+        [
+          "monarch",
+          0.5185
+        ],
+        [
+          "majesty",
+          0.4937
+        ],
+        [
+          "prince",
+          0.4871
+        ],
+        [
+          "royal",
+          0.4276
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "prince - boy + girl",
+      "a": "prince",
+      "b": "boy",
+      "c": "girl",
+      "expected": "princess",
+      "top5": [
+        [
+          "princess",
+          0.6934
+        ],
+        [
+          "empress",
+          0.5918
+        ],
+        [
+          "queen",
+          0.5313
+        ],
+        [
+          "countess",
+          0.5311
+        ],
+        [
+          "monarch",
+          0.5064
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "uncle - man + woman",
+      "a": "uncle",
+      "b": "man",
+      "c": "woman",
+      "expected": "aunt",
+      "top5": [
+        [
+          "grandmother",
+          0.6242
+        ],
+        [
+          "cousin",
+          0.621
+        ],
+        [
+          "aunt",
+          0.6197
+        ],
+        [
+          "niece",
+          0.5948
+        ],
+        [
+          "sister",
+          0.5641
+        ]
+      ],
+      "rank_of_expected": 3,
+      "status": "top5",
+      "cos_expected": 0.6074
+    },
+    {
+      "query": "brother - man + woman",
+      "a": "brother",
+      "b": "man",
+      "c": "woman",
+      "expected": "sister",
+      "top5": [
+        [
+          "sister",
+          0.832
+        ],
+        [
+          "daughter",
+          0.7023
+        ],
+        [
+          "niece",
+          0.6524
+        ],
+        [
+          "mother",
+          0.6411
+        ],
+        [
+          "husband",
+          0.63
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "husband - man + woman",
+      "a": "husband",
+      "b": "man",
+      "c": "woman",
+      "expected": "wife",
+      "top5": [
+        [
+          "wife",
+          0.6705
+        ],
+        [
+          "mother",
+          0.6207
+        ],
+        [
+          "daughter",
+          0.6194
+        ],
+        [
+          "niece",
+          0.6188
+        ],
+        [
+          "sister",
+          0.618
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "paris - france + italy",
+      "a": "paris",
+      "b": "france",
+      "c": "italy",
+      "expected": "rome",
+      "top5": [
+        [
+          "venice",
+          0.5868
+        ],
+        [
+          "milan",
+          0.5787
+        ],
+        [
+          "pisa",
+          0.5715
+        ],
+        [
+          "vienna",
+          0.544
+        ],
+        [
+          "verona",
+          0.5422
+        ]
+      ],
+      "rank_of_expected": null,
+      "status": "miss",
+      "cos_expected": 0.55
+    },
+    {
+      "query": "paris - france + germany",
+      "a": "paris",
+      "b": "france",
+      "c": "germany",
+      "expected": "berlin",
+      "top5": [
+        [
+          "berlin",
+          0.6736
+        ],
+        [
+          "vienna",
+          0.6532
+        ],
+        [
+          "munich",
+          0.5801
+        ],
+        [
+          "warsaw",
+          0.5635
+        ],
+        [
+          "brussels",
+          0.5446
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "london - england + japan",
+      "a": "london",
+      "b": "england",
+      "c": "japan",
+      "expected": "tokyo",
+      "top5": [
+        [
+          "calcutta",
+          0.4783
+        ],
+        [
+          "china",
+          0.4374
+        ],
+        [
+          "berlin",
+          0.4337
+        ],
+        [
+          "bombay",
+          0.4312
+        ],
+        [
+          "hamburg",
+          0.4218
+        ]
+      ],
+      "rank_of_expected": null,
+      "status": "miss",
+      "cos_expected": 0.4361
+    },
+    {
+      "query": "madrid - spain + russia",
+      "a": "madrid",
+      "b": "spain",
+      "c": "russia",
+      "expected": "moscow",
+      "top5": [
+        [
+          "berlin",
+          0.6447
+        ],
+        [
+          "vienna",
+          0.6252
+        ],
+        [
+          "warsaw",
+          0.5915
+        ],
+        [
+          "paris",
+          0.5598
+        ],
+        [
+          "brussels",
+          0.545
+        ]
+      ],
+      "rank_of_expected": null,
+      "status": "miss",
+      "cos_expected": 0.6053
+    },
+    {
+      "query": "athens - greece + egypt",
+      "a": "athens",
+      "b": "greece",
+      "c": "egypt",
+      "expected": "cairo",
+      "top5": [
+        [
+          "thebes",
+          0.5572
+        ],
+        [
+          "babylon",
+          0.5535
+        ],
+        [
+          "nineveh",
+          0.5271
+        ],
+        [
+          "alexandria",
+          0.5212
+        ],
+        [
+          "jerusalem",
+          0.5059
+        ]
+      ],
+      "rank_of_expected": null,
+      "status": "miss",
+      "cos_expected": 0.3748
+    },
+    {
+      "query": "walking - walk + swim",
+      "a": "walking",
+      "b": "walk",
+      "c": "swim",
+      "expected": "swimming",
+      "top5": [
+        [
+          "swimming",
+          0.758
+        ],
+        [
+          "swam",
+          0.6542
+        ],
+        [
+          "rowing",
+          0.5568
+        ],
+        [
+          "wading",
+          0.5471
+        ],
+        [
+          "splashing",
+          0.5367
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "went - go + see",
+      "a": "went",
+      "b": "go",
+      "c": "see",
+      "expected": "saw",
+      "top5": [
+        [
+          "saw",
+          0.6762
+        ],
+        [
+          "came",
+          0.5012
+        ],
+        [
+          "showed",
+          0.4713
+        ],
+        [
+          "watched",
+          0.437
+        ],
+        [
+          "looked",
+          0.4301
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "bigger - big + small",
+      "a": "bigger",
+      "b": "big",
+      "c": "small",
+      "expected": "smaller",
+      "top5": [
+        [
+          "larger",
+          0.704
+        ],
+        [
+          "smaller",
+          0.6641
+        ],
+        [
+          "greater",
+          0.5026
+        ],
+        [
+          "inconsiderable",
+          0.4842
+        ],
+        [
+          "richer",
+          0.4694
+        ]
+      ],
+      "rank_of_expected": 2,
+      "status": "top5",
+      "cos_expected": 0.8507
+    },
+    {
+      "query": "biggest - big + cold",
+      "a": "biggest",
+      "b": "big",
+      "c": "cold",
+      "expected": "coldest",
+      "top5": [
+        [
+          "chill",
+          0.4704
+        ],
+        [
+          "frozen",
+          0.4077
+        ],
+        [
+          "colder",
+          0.403
+        ],
+        [
+          "icy",
+          0.3974
+        ],
+        [
+          "chilled",
+          0.3917
+        ]
+      ],
+      "rank_of_expected": null,
+      "status": "miss",
+      "cos_expected": 0.4067
+    },
+    {
+      "query": "cars - car + child",
+      "a": "cars",
+      "b": "car",
+      "c": "child",
+      "expected": "children",
+      "top5": [
+        [
+          "children",
+          0.6226
+        ],
+        [
+          "infants",
+          0.5395
+        ],
+        [
+          "baby",
+          0.5137
+        ],
+        [
+          "babes",
+          0.5101
+        ],
+        [
+          "babies",
+          0.51
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "mice - mouse + dog",
+      "a": "mice",
+      "b": "mouse",
+      "c": "dog",
+      "expected": "dogs",
+      "top5": [
+        [
+          "dogs",
+          0.7153
+        ],
+        [
+          "cats",
+          0.544
+        ],
+        [
+          "kennel",
+          0.5384
+        ],
+        [
+          "rabbits",
+          0.5272
+        ],
+        [
+          "puppy",
+          0.4886
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "quickly - quick + slow",
+      "a": "quickly",
+      "b": "quick",
+      "c": "slow",
+      "expected": "slowly",
+      "top5": [
+        [
+          "slowly",
+          0.6631
+        ],
+        [
+          "rapidly",
+          0.5887
+        ],
+        [
+          "gradually",
+          0.5392
+        ],
+        [
+          "quietly",
+          0.4617
+        ],
+        [
+          "steadily",
+          0.4587
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "better - good + bad",
+      "a": "better",
+      "b": "good",
+      "c": "bad",
+      "expected": "worse",
+      "top5": [
+        [
+          "worse",
+          0.6866
+        ],
+        [
+          "wiser",
+          0.4676
+        ],
+        [
+          "easier",
+          0.4559
+        ],
+        [
+          "safer",
+          0.4499
+        ],
+        [
+          "nicer",
+          0.4468
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "french - france + germany",
+      "a": "french",
+      "b": "france",
+      "c": "germany",
+      "expected": "german",
+      "top5": [
+        [
+          "german",
+          0.7637
+        ],
+        [
+          "russian",
+          0.6047
+        ],
+        [
+          "germans",
+          0.5875
+        ],
+        [
+          "english",
+          0.5642
+        ],
+        [
+          "belgian",
+          0.5516
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "japanese - japan + china",
+      "a": "japanese",
+      "b": "japan",
+      "c": "china",
+      "expected": "chinese",
+      "top5": [
+        [
+          "chinese",
+          0.5639
+        ],
+        [
+          "porcelain",
+          0.4209
+        ],
+        [
+          "venetian",
+          0.3956
+        ],
+        [
+          "persian",
+          0.3938
+        ],
+        [
+          "turkish",
+          0.393
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    },
+    {
+      "query": "physicist - einstein + picasso",
+      "expected": "painter",
+      "status": "out of vocabulary"
+    },
+    {
+      "query": "dollar - usa + japan",
+      "a": "dollar",
+      "b": "usa",
+      "c": "japan",
+      "expected": "yen",
+      "top5": [
+        [
+          "dollars",
+          0.5093
+        ],
+        [
+          "china",
+          0.4765
+        ],
+        [
+          "pounds",
+          0.4252
+        ],
+        [
+          "million",
+          0.4225
+        ],
+        [
+          "shilling",
+          0.4081
+        ]
+      ],
+      "rank_of_expected": null,
+      "status": "miss",
+      "cos_expected": 0.1235
+    },
+    {
+      "query": "ottawa - canada + india",
+      "a": "ottawa",
+      "b": "canada",
+      "c": "india",
+      "expected": "delhi",
+      "top5": [
+        [
+          "ceylon",
+          0.5134
+        ],
+        [
+          "bombay",
+          0.4884
+        ],
+        [
+          "bengal",
+          0.4717
+        ],
+        [
+          "calcutta",
+          0.4488
+        ],
+        [
+          "cairo",
+          0.4328
+        ]
+      ],
+      "rank_of_expected": null,
+      "status": "miss",
+      "cos_expected": 0.3967
+    },
+    {
+      "query": "trees - tree + mouse",
+      "a": "trees",
+      "b": "tree",
+      "c": "mouse",
+      "expected": "mice",
+      "top5": [
+        [
+          "mice",
+          0.6372
+        ],
+        [
+          "squirrels",
+          0.5128
+        ],
+        [
+          "rats",
+          0.5094
+        ],
+        [
+          "rabbits",
+          0.5085
+        ],
+        [
+          "owls",
+          0.5021
+        ]
+      ],
+      "rank_of_expected": 1,
+      "status": "hit",
+      "cos_expected": 1.0
+    }
+  ],
+  "neighbours": {
+    "cat": [
+      [
+        "kitten",
+        0.6599
+      ],
+      [
+        "cats",
+        0.6526
+      ],
+      [
+        "kittens",
+        0.6241
+      ],
+      [
+        "dog",
+        0.6126
+      ],
+      [
+        "rat",
+        0.598
+      ],
+      [
+        "terrier",
+        0.5873
+      ],
+      [
+        "weasel",
+        0.5776
+      ],
+      [
+        "puppy",
+        0.5623
+      ],
+      [
+        "mouse",
+        0.5608
+      ],
+      [
+        "tabby",
+        0.5357
+      ]
+    ],
+    "dog": [
+      [
+        "puppy",
+        0.6931
+      ],
+      [
+        "dogs",
+        0.6736
+      ],
+      [
+        "terrier",
+        0.6501
+      ],
+      [
+        "kennel",
+        0.6221
+      ],
+      [
+        "hound",
+        0.6209
+      ],
+      [
+        "cat",
+        0.6126
+      ],
+      [
+        "kitten",
+        0.5938
+      ],
+      [
+        "rat",
+        0.5906
+      ],
+      [
+        "pup",
+        0.5869
+      ],
+      [
+        "wolf",
+        0.5658
+      ]
+    ],
+    "king": [
+      [
+        "prince",
+        0.7139
+      ],
+      [
+        "monarch",
+        0.689
+      ],
+      [
+        "tsar",
+        0.6306
+      ],
+      [
+        "queen",
+        0.6279
+      ],
+      [
+        "majesty",
+        0.5712
+      ],
+      [
+        "emperor",
+        0.5712
+      ],
+      [
+        "sovereign",
+        0.5643
+      ],
+      [
+        "yaroslav",
+        0.5475
+      ],
+      [
+        "sultan",
+        0.5431
+      ],
+      [
+        "bova",
+        0.5371
+      ]
+    ],
+    "computer": [
+      [
+        "debian",
+        0.7932
+      ],
+      [
+        "linux",
+        0.7802
+      ],
+      [
+        "files",
+        0.6559
+      ],
+      [
+        "gnu",
+        0.6544
+      ],
+      [
+        "disk",
+        0.6409
+      ],
+      [
+        "installation",
+        0.6406
+      ],
+      [
+        "cd",
+        0.6372
+      ],
+      [
+        "program",
+        0.6007
+      ],
+      [
+        "directory",
+        0.5986
+      ],
+      [
+        "radio",
+        0.5915
+      ]
+    ],
+    "happy": [
+      [
+        "happier",
+        0.6312
+      ],
+      [
+        "happiest",
+        0.5879
+      ],
+      [
+        "glad",
+        0.5646
+      ],
+      [
+        "unhappy",
+        0.5448
+      ],
+      [
+        "happiness",
+        0.5243
+      ],
+      [
+        "pleasant",
+        0.514
+      ],
+      [
+        "thankful",
+        0.5136
+      ],
+      [
+        "delightful",
+        0.5075
+      ],
+      [
+        "cheerful",
+        0.4945
+      ],
+      [
+        "contented",
+        0.494
+      ]
+    ],
+    "music": [
+      [
+        "strains",
+        0.6959
+      ],
+      [
+        "melody",
+        0.6775
+      ],
+      [
+        "musical",
+        0.6433
+      ],
+      [
+        "tunes",
+        0.6387
+      ],
+      [
+        "melodies",
+        0.6356
+      ],
+      [
+        "melodious",
+        0.6273
+      ],
+      [
+        "violin",
+        0.6269
+      ],
+      [
+        "singing",
+        0.6245
+      ],
+      [
+        "tune",
+        0.6228
+      ],
+      [
+        "flute",
+        0.6144
+      ]
+    ],
+    "paris": [
+      [
+        "versailles",
+        0.6833
+      ],
+      [
+        "madrid",
+        0.6574
+      ],
+      [
+        "vienna",
+        0.6533
+      ],
+      [
+        "brussels",
+        0.6518
+      ],
+      [
+        "berlin",
+        0.6368
+      ],
+      [
+        "bordeaux",
+        0.6314
+      ],
+      [
+        "london",
+        0.6161
+      ],
+      [
+        "marseilles",
+        0.6123
+      ],
+      [
+        "moscow",
+        0.5961
+      ],
+      [
+        "lyons",
+        0.5944
+      ]
+    ],
+    "doctor": [
+      [
+        "physician",
+        0.5814
+      ],
+      [
+        "surgeon",
+        0.5335
+      ],
+      [
+        "nurse",
+        0.5206
+      ],
+      [
+        "doctors",
+        0.5112
+      ],
+      [
+        "dickie",
+        0.5059
+      ],
+      [
+        "eloise",
+        0.5011
+      ],
+      [
+        "wally",
+        0.4976
+      ],
+      [
+        "lawyer",
+        0.4976
+      ],
+      [
+        "dr",
+        0.4924
+      ],
+      [
+        "huldy",
+        0.4918
+      ]
+    ],
+    "river": [
+      [
+        "stream",
+        0.7358
+      ],
+      [
+        "creek",
+        0.7217
+      ],
+      [
+        "lake",
+        0.6753
+      ],
+      [
+        "portage",
+        0.6632
+      ],
+      [
+        "lagoon",
+        0.6621
+      ],
+      [
+        "ganges",
+        0.6517
+      ],
+      [
+        "rivers",
+        0.6507
+      ],
+      [
+        "creeks",
+        0.6402
+      ],
+      [
+        "rapids",
+        0.6376
+      ],
+      [
+        "thames",
+        0.6267
+      ]
+    ],
+    "bank": [
+      [
+        "banks",
+        0.6657
+      ],
+      [
+        "embankment",
+        0.4911
+      ],
+      [
+        "shore",
+        0.4827
+      ],
+      [
+        "bluff",
+        0.4425
+      ],
+      [
+        "sidewalk",
+        0.4382
+      ],
+      [
+        "slope",
+        0.437
+      ],
+      [
+        "side",
+        0.4279
+      ],
+      [
+        "edge",
+        0.4243
+      ],
+      [
+        "beach",
+        0.4241
+      ],
+      [
+        "wharf",
+        0.4194
+      ]
+    ],
+    "apple": [
+      [
+        "apples",
+        0.69
+      ],
+      [
+        "peach",
+        0.645
+      ],
+      [
+        "plum",
+        0.6218
+      ],
+      [
+        "pear",
+        0.5946
+      ],
+      [
+        "almond",
+        0.583
+      ],
+      [
+        "pears",
+        0.5445
+      ],
+      [
+        "fruit",
+        0.5379
+      ],
+      [
+        "crab",
+        0.537
+      ],
+      [
+        "berries",
+        0.5266
+      ],
+      [
+        "cherries",
+        0.5191
+      ]
+    ],
+    "python": [
+      [
+        "reptile",
+        0.6258
+      ],
+      [
+        "serpent",
+        0.6103
+      ],
+      [
+        "snake",
+        0.608
+      ],
+      [
+        "fangs",
+        0.6021
+      ],
+      [
+        "monster",
+        0.5888
+      ],
+      [
+        "serpents",
+        0.5887
+      ],
+      [
+        "lizard",
+        0.5874
+      ],
+      [
+        "shark",
+        0.5862
+      ],
+      [
+        "lioness",
+        0.582
+      ],
+      [
+        "panther",
+        0.5617
+      ]
+    ]
+  },
+  "similarities": {
+    "cat~dog": 0.6126,
+    "cat~kitten": 0.6599,
+    "cat~carburettor": 0.08,
+    "cat~car": 0.1031,
+    "king~queen": 0.6279,
+    "man~woman": 0.709,
+    "paris~france": 0.528,
+    "happy~sad": 0.4609,
+    "good~bad": 0.6391,
+    "hot~cold": 0.5861
+  },
+  "odd_one_out": {
+    "breakfast lunch dinner car": "car",
+    "cat dog horse piano": "piano",
+    "paris london berlin banana": "banana",
+    "red green blue seven": "seven"
+  },
+  "restrict_vocab": 20000
+}
