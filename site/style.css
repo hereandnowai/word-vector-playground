@@ -432,7 +432,7 @@ button.hud-stat:hover { border-color: var(--brand); }
 .tour-hl { box-shadow: 0 0 0 3px var(--brand), 0 0 26px rgba(255, 219, 0, 0.45) !important; }
 .burst { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
 .burst .pts { position: absolute; left: 50%; top: 38%; font-size: 3rem; font-weight: 800; color: var(--brand); text-shadow: 0 2px 18px #000, 0 0 4px #000; animation: floatup 1.4s var(--ease) both; }
-.burst .toast { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100% - 8rem); top: 4.2rem; display: flex; align-items: center; gap: 0.6rem; background: #161616; border: 1px solid var(--brand); color: #fff; padding: 0.55rem 1rem; border-radius: 99px; font-weight: 700; white-space: nowrap; animation: toast 3.4s ease both; }
+.burst .toast { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100% - 8rem); top: 4.2rem; overflow: hidden; display: flex; align-items: center; gap: 0.6rem; background: #161616; border: 1px solid var(--brand); color: #fff; padding: 0.55rem 1rem; border-radius: 99px; font-weight: 700; white-space: nowrap; animation: toast 3.4s ease both; }
 .burst .toast .ic { color: var(--brand); width: 1.4rem; height: 1.4rem; }
 .burst b { position: absolute; left: 50%; top: 45%; width: 8px; height: 14px; border-radius: 2px; animation: conf 1.5s cubic-bezier(0.15, 0.6, 0.4, 1) both; }
 @keyframes floatup { 0% { opacity: 0; transform: translate(-50%, 24px) scale(0.6); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70px); } }

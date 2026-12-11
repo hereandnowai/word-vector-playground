@@ -1,4 +1,4 @@
-# Credits and licences
+# Credits and licenses
 
 ## The text our model learned from
 
@@ -8,14 +8,14 @@ http://mattmahoney.net/dc/textdata.html), cleaned to lowercase words with digits
 (`training/wikifil.pl`, following his published description).
 
 - Text: Wikipedia contributors, English Wikipedia, https://en.wikipedia.org.
-- Licence: [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- License: [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
   (Wikipedia text is also available under the GNU Free Documentation License).
 - Changes: markup, links, tables and references removed; lowercased; digits spelled out; turned into word vectors.
 - The word vectors in `site/data/` were made by HERE AND NOW AI from this text and are shared under the same
-  licence, **CC BY-SA 3.0**. If you reuse them, credit "HERE AND NOW AI, trained on English Wikipedia" and share
+  license, **CC BY-SA 3.0**. If you reuse them, credit "HERE AND NOW AI, trained on English Wikipedia" and share
   alike.
 
-**text8** (a smaller comparison run): the first 10^8 bytes of fil9, same source and licence (CC BY-SA 3.0),
+**text8** (a smaller comparison run): the first 10^8 bytes of fil9, same source and license (CC BY-SA 3.0),
 http://mattmahoney.net/dc/text8.zip.
 
 **Project Gutenberg** (a comparison run on public-domain books): a random sample of English books from the
@@ -46,8 +46,12 @@ The quote "You shall know a word by the company it keeps" is from J. R. Firth (1
   layouts for the 3D view, precomputed offline (`training/umap_layout.mjs`). Not shipped with the website.
 - [three.js](https://threejs.org/) r170 by the three.js authors (MIT): draws the 3D view. Vendored in
   `site/vendor/three-0.170.0/` with its LICENSE; the only change is the import path at the top of `OrbitControls.js`.
-- Apart from three.js, the website uses no libraries, fonts or trackers: plain HTML, CSS and JavaScript.
+- [Tabler Icons](https://tabler.io/icons) 3.19.0 (MIT): the icons of the 3D view, unmodified, gathered into one sprite in
+  `site/vendor/tabler-icons-3.19.0/` with its LICENSE.
+- The idea of a projector with searchable, inspectable points comes from the
+  [TensorFlow Embedding Projector](https://projector.tensorflow.org/); no code or design files were taken from it.
+- Apart from three.js and these icons, the website uses no libraries, fonts or trackers: plain HTML, CSS and JavaScript.
 
 ## Brand
 
-The HERE AND NOW AI name and logo belong to HERE AND NOW AI and are not covered by the MIT licence.
+The HERE AND NOW AI name and logo belong to HERE AND NOW AI and are not covered by the MIT license.

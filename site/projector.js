@@ -200,6 +200,7 @@ function initThree(T, OrbitControls) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const gl = renderer.domElement;
   gl.className = 'proj-gl';
+  gl.addEventListener('webglcontextrestored', () => { S.dirty = true; });
   gl.tabIndex = 0;
   gl.setAttribute('role', 'application');
   gl.setAttribute('aria-label', 'A 3D cloud of word dots. Arrow keys turn it, plus and minus zoom. Or use the search box and the panel beside it.');
@@ -213,7 +214,7 @@ function initThree(T, OrbitControls) {
   controls.dampingFactor = 0.12;
   controls.autoRotateSpeed = 0.7;
   controls.zoomSpeed = 1.1;
-  controls.minDistance = 0.4;
+  controls.minDistance = 0.15;
   controls.screenSpacePanning = true;
   controls.addEventListener('change', () => { S.dirty = true; });
   controls.addEventListener('start', () => {
@@ -487,7 +488,7 @@ function fitCamera(target, animate) {
   const [cx, cy, cz] = c;
   const ds = idx.map((i) => Math.hypot(target[i * 3] - cx, target[i * 3 + 1] - cy, target[i * 3 + 2] - cz)).sort((a, b) => a - b);
   let r = n < 200 ? ds[n - 1] * 1.08 : q(ds, 0.995);
-  r = Math.max(r, 0.5);
+  r = Math.max(r, n < 200 ? 0.12 : 0.5);
   const cam = S.camera, fov = cam.fov * Math.PI / 180;
   const fit = fitFactor();   // keep the cloud inside the free part of the stage
   const dist = r / Math.sin(fov / 2) / fit * (n < 200 ? 1.3 : S.dim === 3 ? 0.97 : 0.98);
@@ -663,6 +664,7 @@ function nearestTo(p, k) {
 
 // A dot (or a word in a list) was chosen: a running game may want it; otherwise it becomes the selected word.
 function choose(i, opts) {
+  setHover(-1);   // the view is about to move, so the hover note would point at the wrong place
   if (S.pickHook && S.pickHook(i)) return;
   select(i, opts);
 }
@@ -954,7 +956,7 @@ function drawLabels() {
     if (S.isolated && S.isolated.size <= 300) S.isolated.forEach((i) => cand.push({ i, kind: 'iso' }));
     if (S.selected < 0 && !S.matches.length && !S.isolated && !S.marks.length) LANDMARKS.forEach((wd) => { const i = pi(wd); if (i >= 0) cand.push({ i, kind: 'land' }); });
   }
-  const placed = OVER.map((e) => e.getBoundingClientRect()).filter((b) => b.width).map((b) => {
+  const placed = [...OVER, ...document.querySelectorAll('#burst .toast')].map((e) => e.getBoundingClientRect()).filter((b) => b.width).map((b) => {
     const r = stage.getBoundingClientRect();
     return [b.left - r.left - 2, b.top - r.top - 2, b.right - r.left + 2, b.bottom - r.top + 2];
   });

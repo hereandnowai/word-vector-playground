@@ -25,10 +25,12 @@ jobs:
       - name: Check the site files are all there
         run: |
           test -e site/.nojekyll || { echo "missing site/.nojekyll"; exit 1; }
-          for f in index.html style.css app.js projector.js favicon.png hereandnowai-mark.png og.png data/meta.json data/vocab.json \
+          for f in index.html style.css app.js projector.js quest.js favicon.svg favicon.png og.png data/meta.json data/vocab.json \
                    data/skipgram/vectors.bin data/skipgram/scales.bin data/cbow/vectors.bin data/cbow/scales.bin \
-                   data/skipgram/projector.bin data/skipgram/projector.json data/cbow/projector.bin data/cbow/projector.json \
-                   vendor/three-0.170.0/three.module.min.js vendor/three-0.170.0/OrbitControls.js vendor/three-0.170.0/LICENSE; do
+                   data/skipgram/projector.json data/cbow/projector.json \
+                   vendor/three-0.170.0/three.module.min.js vendor/three-0.170.0/OrbitControls.js vendor/three-0.170.0/LICENSE \
+                   vendor/tabler-icons-3.19.0/icons.svg vendor/tabler-icons-3.19.0/LICENSE \
+                   data/{skipgram,cbow}/projector/{pca,pca-sphere,tsne2,tsne3,umap2,umap3,groups}.bin; do
             test -s "site/$f" || { echo "missing site/$f"; exit 1; }
           done
       - uses: actions/configure-pages@v5

@@ -1,6 +1,6 @@
 # Word Vector Playground by HERE AND NOW AI
 
-**Do maths with words, live in your browser: king − man + woman ≈ queen.** Type three words and see what the model
+**Do math with words, live in your browser: king − man + woman ≈ queen.** Type three words and see what the model
 answers, find the nearest words to any word, and explore a map of meaning. The word vectors come from our own
 word2vec model, trained by us on freely licensed text and measured honestly with the 2013 paper's analogy test.
 Explained simply. Nothing to install, no account, no tracking.
@@ -16,6 +16,17 @@ Explained simply. Nothing to install, no account, no tracking.
 
 ## Features
 
+- **Explore the space in 3D (top of the page).** Ten thousand words (plus a few from the examples) as a cloud you can
+  turn, zoom and fly through, inspired by the [TensorFlow Embedding Projector](https://projector.tensorflow.org/).
+  Search a word or click a dot: the camera flies there and its closest words light up with lines, similarity bars and
+  a choice of similarity, cosine distance or straight-line distance. Isolate those words, follow your path from word
+  to word, switch between 3D and 2D and between **t-SNE**, **UMAP**, **PCA** (pick the components; the share of the
+  spread each keeps is shown; worked out again when you isolate words) and **your own axes** (x = man → woman,
+  y = small → big; several words on a side are averaged). Color by group or by how common a word is, spherize,
+  auto-rotate, labels, full screen. It follows the Skip-gram/CBOW switch.
+- **Play with it.** Four games built live from the loaded model, so no answer is scripted: *Word math*
+  (king − man + woman ≈ ?), *Closest word*, *Odd one out*, and *Hot or cold* (hunt a secret word by meaning). Points,
+  streaks, five levels, ten badges and a one-minute guided tour. Progress stays in your browser.
 - **Word arithmetic.** A − B + C, with the ten closest words and their similarity bars. Ready-made examples
   (king − man + woman, paris − france + germany, bigger − big + small…), including some honest misses.
 - **Two models, one click.** Switch between Skip-gram and CBOW, the two architectures from the paper, and see which
@@ -24,28 +35,21 @@ Explained simply. Nothing to install, no account, no tracking.
 - **Map of meaning.** Groups of words (king, queen, man, woman; royalty and family, countries and capitals, verbs by tense, animals and
   numbers) squashed from 300 numbers to 2 with PCA. Add your own words, remove words, and switch on arrows
   between pairs (man → woman, king → queen) to see the shared "direction" of meaning.
-- **Explore the space in 3D.** A point cloud of our 10,000 most common words (plus a few words from the examples)
-  that you can turn, zoom and move, with the mouse or with your fingers. Switch between 3D and 2D and between four
-  ways of squashing 300 numbers down to 3: **PCA** (pick which components go on x, y and z; the share of the spread
-  each one keeps is shown), **t-SNE**, **UMAP**, and **your own axes** (each axis runs from one word to another, e.g.
-  x = man → woman, y = small → big; several words on one side are averaged). Search the cloud, click a dot to list its
-  closest words (cosine similarity in all 300 numbers, the same numbers as "Nearest words") with lines to them,
-  isolate those words (PCA is then worked out again for just them), color dots by group (k-means clusters) or by how
-  common the word is, spherize, auto-rotate and labels on or off. It follows the Skip-gram/CBOW switch and loads only
-  when you scroll to it.
 - **How it works.** CBOW and Skip-gram explained simply, with diagrams, and a link to the 2013 paper.
 - **Honest notes.** Our analogy scores, what word vectors get wrong (one vector per word, bias learned from text).
 - **Shareable links.** `?a=king&b=man&c=woman` or `?w=cat` opens the page with your words.
-- **Light and dark.** Light by default; dark is one click away and remembered on your device.
-- **Phones, keyboards and screen readers.** Responsive layout, labelled controls, visible focus, reduced motion.
+- **Light and dark.** The 3D space is always black; the rest is light by default, dark is one click away and remembered.
+- **Phones, keyboards and screen readers.** Responsive layout, labeled controls, visible focus, reduced motion.
 - **Private and fast.** Plain HTML, CSS and JavaScript, no third-party fonts, no analytics. The only library is
-  three.js (for the 3D view), served from this site. The page downloads about 6.3 MB of word vectors once (another
-  6.1 MB only if you switch model), from this site, and does all the maths on your device. The 3D view adds about
-  1.4 MB (three.js and the precomputed layouts), loaded only when you scroll to it.
+  three.js (for the 3D view), and the icons are Tabler Icons; both are served from this site. The 3D cloud appears
+  first (about 1 MB); the word vectors (6.3 MB, another 6.1 MB only if you switch model) follow, and other 3D views
+  are fetched when you pick them. All the math happens on your device.
 
 ![Word arithmetic: king − man + woman ≈ queen](docs/screenshots/arithmetic.png)
 
-![Explore the space in 3D: 10,000 words, UMAP layout, "music" selected with its closest words](docs/screenshots/projector.png)
+![Explore the space in 3D: "music" selected, its closest words lit up](docs/screenshots/projector.png)
+
+![Word math: king − man + woman, with the two steps drawn as arrows](docs/screenshots/word-math-game.png)
 
 ## Our model
 
@@ -80,7 +84,7 @@ The website is static. Any web server works:
 ```bash
 git clone https://github.com/hereandnowai/word-vector-playground.git
 cd word-vector-playground
-python3 -m http.server 8000 --directory site
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
 Then open http://localhost:8000.
@@ -122,9 +126,9 @@ mirror (politely: at most three requests at a time, with pauses).
 - **The 3D view:** `training/build_projector.py` reads the same int8 vectors the site ships and precomputes, for each
   model, PCA (top 10 components, plain and spherized), t-SNE in 2D and 3D (scikit-learn, cosine distance, perplexity
   30), UMAP in 2D and 3D (`training/umap_layout.mjs`, umap-js, cosine distance, 15 neighbors) and 12 k-means groups.
-  They are stored as 16-bit integers in `site/data/<model>/projector.bin` (0.6 MB each) with
-  `projector.json`. `site/projector.js` draws them with three.js and computes the rest live: your own axes, the PCA
-  of isolated words, and every cosine similarity. To rebuild the layouts (about 3 minutes on a laptop):
+  They are stored as 16-bit integers, one small file per layout, in `site/data/<model>/projector/` (0.6 MB per model)
+  with `projector.json`. `site/projector.js` draws them with three.js and computes the rest live: your own axes, the PCA
+  of isolated words, and every cosine similarity. `site/quest.js` holds the games, the points and the tour. To rebuild the layouts (about 3 minutes on a laptop):
 
   ```bash
   cd training
@@ -143,7 +147,8 @@ mirror (politely: at most three requests at a time, with pauses).
 - **Software:** gensim (LGPL-2.1) and NumPy (BSD-3-Clause) for training; scikit-learn (BSD-3-Clause) for PCA, t-SNE
   and k-means, and umap-js (Apache-2.0 in its LICENSE file, MIT in its package.json) for UMAP, both only to precompute
   the 3D layouts. The website uses [three.js](https://threejs.org/) r170 (MIT), vendored unchanged in
-  `site/vendor/three-0.170.0/` with its license (one import path in `OrbitControls.js` points at the local file).
+  `site/vendor/three-0.170.0/` with its license (one import path in `OrbitControls.js` points at the local file), and
+  [Tabler Icons](https://tabler.io/icons) 3.19.0 (MIT) in `site/vendor/tabler-icons-3.19.0/`.
 
 ## About HERE AND NOW AI
 
@@ -160,8 +165,8 @@ See how a transformer uses word vectors in our
 
 Questions or ideas? [Open an issue](https://github.com/hereandnowai/word-vector-playground/issues) or email us.
 
-## Licence
+## License
 
 The code is MIT, see [LICENSE](LICENSE). The word vectors in `site/data/` are derived from Wikipedia text and shared
 under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The HERE AND NOW AI name and logo are not
-covered by these licences.
+covered by these licenses.
