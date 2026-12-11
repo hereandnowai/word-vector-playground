@@ -8,16 +8,25 @@
   var mapState = { words: [], groupOf: {}, arrows: true, pairs: [] };
 
   /* ---------- theme ---------- */
-  function setTheme(dark) {
+  // The default follows the visitor's system setting (see the script in index.html). Only a click on the toggle is saved as a choice.
+  function setTheme(dark, save) {
     document.documentElement.classList.toggle('dark', dark);
-    try { localStorage.setItem('wvp-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    if (save) { try { localStorage.setItem('wvp-theme', dark ? 'dark' : 'light'); } catch (e) {} }
     var b = $('#theme');
     var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
     b.setAttribute('aria-label', label); b.title = label;
     b.querySelector('.i-moon').toggleAttribute('hidden', dark); b.querySelector('.i-sun').toggleAttribute('hidden', !dark);
   }
-  $('#theme').addEventListener('click', function () { setTheme(!document.documentElement.classList.contains('dark')); });
-  setTheme(document.documentElement.classList.contains('dark'));
+  function hasSavedTheme() { try { return !!localStorage.getItem('wvp-theme'); } catch (e) { return false; } }
+  $('#theme').addEventListener('click', function () { setTheme(!document.documentElement.classList.contains('dark'), true); });
+  setTheme(document.documentElement.classList.contains('dark'), false);
+  // If the visitor changes their system setting while the page is open, follow it (unless they picked a theme with the toggle).
+  if (window.matchMedia) {
+    var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemChange = function (e) { if (!hasSavedTheme()) setTheme(e.matches, false); };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
+    else if (systemDark.addListener) systemDark.addListener(onSystemChange);
+  }
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

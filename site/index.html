@@ -22,10 +22,11 @@
   <meta name="twitter:description" content="Do math with words: king − man + woman ≈ queen. Explore word vectors from our own word2vec model, live in your browser.">
   <meta name="twitter:image" content="https://hereandnowai.github.io/word-vector-playground/og.png">
   <script>
-    // Light theme by default; apply a visitor's saved choice before the first paint.
+    // Follow the visitor's system setting; a theme chosen with the toggle (saved in this browser) wins. Applied before the first paint.
     (function () {
-      var dark = false;
-      try { dark = localStorage.getItem('wvp-theme') === 'dark'; } catch (e) {}
+      var saved = null;
+      try { saved = localStorage.getItem('wvp-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.classList.toggle('dark', dark);
     })();
   </script>
