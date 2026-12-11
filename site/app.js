@@ -11,13 +11,13 @@
   // The default follows the visitor's system setting (see the script in index.html). Only a click on the toggle is saved as a choice.
   function setTheme(dark, save) {
     document.documentElement.classList.toggle('dark', dark);
-    if (save) { try { localStorage.setItem('wvp-theme', dark ? 'dark' : 'light'); } catch (e) {} }
+    if (save) { try { localStorage.setItem('wvp-theme-choice', dark ? 'dark' : 'light'); } catch (e) {} }
     var b = $('#theme');
     var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
     b.setAttribute('aria-label', label); b.title = label;
     b.querySelector('.i-moon').toggleAttribute('hidden', dark); b.querySelector('.i-sun').toggleAttribute('hidden', !dark);
   }
-  function hasSavedTheme() { try { return !!localStorage.getItem('wvp-theme'); } catch (e) { return false; } }
+  function hasSavedTheme() { try { return !!localStorage.getItem('wvp-theme-choice'); } catch (e) { return false; } }
   $('#theme').addEventListener('click', function () { setTheme(!document.documentElement.classList.contains('dark'), true); });
   setTheme(document.documentElement.classList.contains('dark'), false);
   // If the visitor changes their system setting while the page is open, follow it (unless they picked a theme with the toggle).

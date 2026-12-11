@@ -25,7 +25,7 @@
     // Follow the visitor's system setting; a theme chosen with the toggle (saved in this browser) wins. Applied before the first paint.
     (function () {
       var saved = null;
-      try { saved = localStorage.getItem('wvp-theme'); } catch (e) {}
+      try { saved = localStorage.getItem('wvp-theme-choice'); } catch (e) {}
       var dark = saved ? saved === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.classList.toggle('dark', dark);
     })();
